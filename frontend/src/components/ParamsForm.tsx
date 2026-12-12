@@ -52,6 +52,7 @@ export function ParamsForm({
       <h2 className="card-title">2. Параметры расчёта</h2>
       <form
         className="params-form"
+        noValidate
         onSubmit={(e) => {
           e.preventDefault();
           if (!isSubmitDisabled) {
@@ -64,8 +65,8 @@ export function ParamsForm({
           <input
             id="height-cm"
             type="number"
-            step="0.1"
-            min="0.1"
+            step="any"
+            min="0.01"
             placeholder="Например, 20.0"
             value={heightCm}
             disabled={isLoading}
@@ -85,8 +86,8 @@ export function ParamsForm({
           <input
             id="px-per-cm"
             type="number"
-            step="0.1"
-            min="0.1"
+            step="any"
+            min="0.01"
             placeholder="Например, 10.0"
             value={pxPerCm}
             disabled={isLoading}
@@ -106,7 +107,7 @@ export function ParamsForm({
           <input
             id="conf-threshold"
             type="number"
-            step="0.05"
+            step="0.01"
             min="0.01"
             max="1"
             value={confThreshold}

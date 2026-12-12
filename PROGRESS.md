@@ -1,7 +1,7 @@
 # Журнал прогресса (PROGRESS.md)
 
 ## Текущий этап
-**Этап 0: Настройка окружения и репозитория** — создана базовая структура проекта и документация; ожидание ответов на стартовое интервью и подтверждения `SPEC.md` и `PLAN.md`.
+**Этап 1 (данные) и Этап 3 (расчёт размеров и объёма, TDD)** — подготовлена инфраструктура датасета (`data/data.yaml`, `data/README.md`, `scripts/validate_dataset.py`), реализован и прошёл независимое ревью модуль `backend/app/geometry.py` (30/30 тестов `pytest`, `ruff` без ошибок). Следующий шаг: наполнение `data/` размеченными снимками и старт Этапа 2 (обучение `YOLO26n`) / Этапа 4 (FastAPI).
 
 ---
 
@@ -25,4 +25,9 @@
 ---
 
 ## Лог событий и коммитов
-- **2026-12-12:** Инициализирован Git-репозиторий в `D:\GOMER\BRAINS\Gemeni_WORK\kyrsovaya`. Созданы `.gitignore`, `SPEC.md`, `PLAN.md`, `PROGRESS.md`, `AGENTS.md`. Проведено стартовое интервью, подтверждён стек (FastAPI + React/Vite/TS, HF Spaces + Vercel), зафиксировано локальное оборудование (NVIDIA GeForce RTX 3060, 12 ГБ).
+- **2026-12-12 (`7a9fd56`):** Инициализирован Git-репозиторий в `D:\GOMER\BRAINS\Gemeni_WORK\kyrsovaya`. Созданы `.gitignore`, `SPEC.md`, `PLAN.md`, `PROGRESS.md`, `AGENTS.md`. Проведено стартовое интервью, подтверждён стек (FastAPI + React/Vite/TS, HF Spaces + Vercel), зафиксировано локальное оборудование (NVIDIA GeForce RTX 3060, 12 ГБ).
+- **2026-12-12 (Этап 1 + Этап 3):**
+  - Создано виртуальное окружение `.venv` (`pytest 9.2.0`, `ruff 0.17.7`).
+  - Подготовлены `data/data.yaml`, `data/README.md` и скрипт проверки разметки `scripts/validate_dataset.py`.
+  - По TDD реализован модуль расчёта размеров, объёма, IoU и MAE (`backend/app/geometry.py`, `backend/tests/test_geometry.py`).
+  - Проведено независимое ревью (`Independent Code Reviewer`): по замечаниям добавлена защита от `NaN`/`±inf` (`math.isfinite`), валидация `iou_threshold` и `yolo_norm_to_xyxy`, поля сумм ошибок для micro-average MAE и расширены тесты (30/30 `PASSED`, `ruff check` — 0 ошибок).

@@ -1,0 +1,11 @@
+# Конфигурация для smoke-обучения на 10–15 фото (Этап 2).
+# Рекомендуемый запуск:
+#   python scripts/train.py --data data/smoke.yaml --epochs 10 --imgsz 640 --batch 8 --name smoke
+path: ./data
+train: images/train
+val: images/val
+test: images/test
+
+nc: 1
+names:
+  0: box

@@ -44,3 +44,7 @@
   - В ходе E2E выявлен и исправлен баг HTML5-валидации в `ParamsForm.tsx` (`min="0.01"` + `step="0.05"` блокировал `0.25` и `1.0` -> исправлено на `step="0.01"` / `step="any"` + `noValidate`).
   - Скриншоты UI-скелета сохранены в `docs/screenshots/ui-skeleton/` (`01-upload.png` .. `05-mobile.png`). Финальные скриншоты для ПЗ будут сделаны после Этапа 2 на реальных детекциях.
   - Проверены `vitest` (14/14), `tsc --noEmit`, `eslint .`, `vite build`. Docker Desktop не установлен — `Dockerfile` перенесён на Этап 8.
+- **2026-12-12 (Подготовка Этапа 2 — тренировочный пайплайн):**
+  - Созданы `scripts/train.py`, `scripts/evaluate.py`, `scripts/measure_mae.py`, `data/smoke.yaml`, `docs/TRAINING.md`.
+  - В `.gitignore` добавлена папка `models/`.
+  - Написаны unit-тесты `backend/tests/test_measure_mae.py` (52/52 быстрых тестов `pytest -m "not slow"` `PASSED`, `ruff check` — 0 ошибок). Проверены CLI `--help`. Обучение не запускалось — ожидаем размеченный датасет.

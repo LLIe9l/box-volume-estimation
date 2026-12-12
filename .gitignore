@@ -25,6 +25,7 @@ build/
 *.pt
 *.pth
 *.onnx
+models/
 runs/
 datasets/
 data/images/

@@ -1,34 +1,40 @@
 # Python
-__pycache__/
-*.py[cod]
-*$py.class
 .venv/
 venv/
+__pycache__/
+*.py[cod]
+*.pyc
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
 *.egg-info/
-dist/
-build/
 
 # Node / Frontend
 node_modules/
-frontend/dist/
-frontend/.vite/
+dist/
+build/
+.vite/
 *.local
 
-# ML weights & datasets (store weights via Git LFS or Releases)
+# Env & secrets
+.env
+.env.*
+!.env.example
+
+# Models & data
 *.pt
+*.pth
 *.onnx
 runs/
 datasets/
 data/images/
 data/labels/
 
-# Environment & IDE
-.env
-.env.*
-.vscode/
-.idea/
+# OS / IDE
 .DS_Store
 Thumbs.db
+.idea/
+.vscode/
+
+# Logs
+*.log

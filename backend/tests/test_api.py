@@ -5,9 +5,10 @@ from __future__ import annotations
 import io
 
 import pytest
-from app.main import create_app
 from fastapi.testclient import TestClient
 from PIL import Image
+
+from app.main import create_app
 
 
 def _make_png_bytes(width: int = 1280, height: int = 720) -> bytes:
@@ -100,9 +101,10 @@ def test_predict_empty_detections_when_high_conf(client: TestClient):
         ("10", "0", "0.25"),
         ("10", "-2", "0.25"),
         ("10", "10", "0.0"),
-        ("10", "10", "1.0"),
         ("10", "10", "-0.1"),
         ("10", "10", "1.5"),
+        ("nan", "10", "0.25"),
+        ("10", "inf", "0.25"),
     ],
 )
 def test_predict_invalid_numeric_params(
@@ -121,6 +123,48 @@ def test_predict_invalid_numeric_params(
             "px_per_cm": px_per_cm,
             "conf_threshold": conf_threshold,
         },
+    )
+    assert resp.status_code == 422
+
+
+def test_predict_conf_threshold_one_allowed(client: TestClient):
+    """Граничное значение conf_threshold=1.0 допустимо по SPEC.md."""
+    img_bytes = _make_png_bytes(800, 600)
+    resp = client.post(
+        "/predict",
+        files={"file": ("test.png", img_bytes, "image/png")},
+        data={"height_cm": "15.0", "px_per_cm": "10.0", "conf_threshold": "1.0"},
+    )
+    assert resp.status_code == 200
+    assert resp.json()["count"] == 0
+
+
+def test_predict_default_conf_threshold(client: TestClient):
+    """Параметр conf_threshold необязателен и по умолчанию равен 0.25."""
+    img_bytes = _make_png_bytes(1280, 720)
+    resp = client.post(
+        "/predict",
+        files={"file": ("test.png", img_bytes, "image/png")},
+        data={"height_cm": "20.0", "px_per_cm": "10.0"},
+    )
+    assert resp.status_code == 200
+    assert resp.json()["count"] == 2
+
+
+def test_predict_decompression_bomb_returns_422(
+    client: TestClient,
+    monkeypatch: pytest.MonkeyPatch,
+):
+    """DecompressionBombError должен возвращать 422, а не 500."""
+    def _raise_bomb(*_args, **_kwargs):
+        raise Image.DecompressionBombError("bomb")
+
+    monkeypatch.setattr(Image, "open", _raise_bomb)
+    img_bytes = _make_png_bytes(64, 64)
+    resp = client.post(
+        "/predict",
+        files={"file": ("bomb.png", img_bytes, "image/png")},
+        data={"height_cm": "10.0", "px_per_cm": "10.0"},
     )
     assert resp.status_code == 422
 

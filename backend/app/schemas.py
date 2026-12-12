@@ -20,11 +20,11 @@ class DetectionResult(BaseModel):
     class_name: str = Field(..., examples=["box"])
     confidence: float = Field(..., ge=0.0, le=1.0)
     bbox: list[float] = Field(..., min_length=4, max_length=4)
-    width_px: float = Field(..., gt=0.0)
-    length_px: float = Field(..., gt=0.0)
-    width_cm: float = Field(..., gt=0.0)
-    length_cm: float = Field(..., gt=0.0)
-    volume_cm3: float = Field(..., gt=0.0)
+    width_px: float = Field(..., ge=0.0)
+    length_px: float = Field(..., ge=0.0)
+    width_cm: float = Field(..., ge=0.0)
+    length_cm: float = Field(..., ge=0.0)
+    volume_cm3: float = Field(..., ge=0.0)
 
 
 class PredictResponse(BaseModel):

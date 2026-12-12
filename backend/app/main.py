@@ -9,13 +9,16 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
-from PIL import Image, UnidentifiedImageError
+from PIL import Image, ImageOps, UnidentifiedImageError
 
 from app.detector import Detector
 from app.detector_stub import StubDetector
 from app.geometry import calculate_box_measurement
 from app.schemas import DetectionResult, HealthResponse, PredictResponse
+
+MAX_IMAGE_SIZE_BYTES = 20 * 1024 * 1024  # 20 МБ
 
 
 def _build_detector() -> Detector:
@@ -55,7 +58,7 @@ def create_app() -> FastAPI:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=allow_origins,
-        allow_credentials=True,
+        allow_credentials=False,
         allow_methods=["*"],
         allow_headers=["*"],
     )
@@ -76,7 +79,7 @@ def create_app() -> FastAPI:
         height_cm: float = Form(..., gt=0.0, description="Известная высота коробки (см)"),
         px_per_cm: float = Form(..., gt=0.0, description="Масштаб изображения (px/cm)"),
         conf_threshold: float = Form(
-            0.25, gt=0.0, lt=1.0, description="Порог уверенности детекции"
+            0.25, gt=0.0, le=1.0, description="Порог уверенности детекции"
         ),
     ) -> PredictResponse:
         for val, name in (
@@ -90,17 +93,28 @@ def create_app() -> FastAPI:
                     detail=f"Параметр {name} должен быть конечным числом.",
                 )
 
-        raw_bytes = await file.read()
+        raw_bytes = await file.read(MAX_IMAGE_SIZE_BYTES + 1)
         if not raw_bytes:
             raise HTTPException(status_code=422, detail="Загружен пустой файл.")
+        if len(raw_bytes) > MAX_IMAGE_SIZE_BYTES:
+            raise HTTPException(
+                status_code=422,
+                detail="Размер файла превышает максимально допустимые 20 МБ.",
+            )
 
         try:
             with Image.open(io.BytesIO(raw_bytes)) as img:
-                image = img.convert("RGB")
-        except (UnidentifiedImageError, OSError, ValueError) as exc:
+                transposed = ImageOps.exif_transpose(img)
+                image = transposed.convert("RGB")
+        except (
+            UnidentifiedImageError,
+            Image.DecompressionBombError,
+            OSError,
+            ValueError,
+        ) as exc:
             raise HTTPException(
                 status_code=422,
-                detail="Файл не является корректным изображением.",
+                detail="Файл не является корректным изображением или превышает допустимый размер.",
             ) from exc
 
         img_w, img_h = image.size
@@ -111,15 +125,19 @@ def create_app() -> FastAPI:
             )
 
         detector: Detector = request.app.state.detector
-        raw_detections = detector.predict(image=image, conf_threshold=conf_threshold)
+        raw_detections = await run_in_threadpool(detector.predict, image, conf_threshold)
 
         detections: list[DetectionResult] = []
         for idx, raw in enumerate(raw_detections, start=1):
-            measurement = calculate_box_measurement(
-                bbox_xyxy=raw.bbox_xyxy,
-                px_per_cm=px_per_cm,
-                height_cm=height_cm,
-            )
+            try:
+                measurement = calculate_box_measurement(
+                    bbox_xyxy=raw.bbox_xyxy,
+                    px_per_cm=px_per_cm,
+                    height_cm=height_cm,
+                )
+            except ValueError as exc:
+                raise HTTPException(status_code=422, detail=str(exc)) from exc
+
             detections.append(
                 DetectionResult(
                     id=idx,

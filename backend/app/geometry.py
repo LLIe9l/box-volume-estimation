@@ -73,6 +73,13 @@ def calculate_box_measurement(
     length_cm = length_px / px_per_cm
     volume_cm3 = width_cm * length_cm * height_cm
 
+    if not (
+        math.isfinite(width_cm)
+        and math.isfinite(length_cm)
+        and math.isfinite(volume_cm3)
+    ):
+        raise ValueError("Переполнение при расчёте размеров или объёма.")
+
     return BoxMeasurement(
         width_px=width_px,
         length_px=length_px,

@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import numpy as np
 import pytest
-from app.detector_yolo import YoloDetector
 from PIL import Image, ImageDraw
+
+from app.detector_yolo import YoloDetector
 
 
 @pytest.mark.slow

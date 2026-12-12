@@ -1,7 +1,7 @@
 # Журнал прогресса (PROGRESS.md)
 
 ## Текущий этап
-**Этап 1 (данные) и Этап 3 (расчёт размеров и объёма, TDD)** — подготовлена инфраструктура датасета (`data/data.yaml`, `data/README.md`, `scripts/validate_dataset.py`), реализован и прошёл независимое ревью модуль `backend/app/geometry.py` (30/30 тестов `pytest`, `ruff` без ошибок). Следующий шаг: наполнение `data/` размеченными снимками и старт Этапа 2 (обучение `YOLO26n`) / Этапа 4 (FastAPI).
+**Этап 4 (FastAPI + детектор) завершён** — реализован REST API (`GET /health`, `POST /predict`, `/docs`), подключён `YoloDetector` с весами `yolo26n.pt` (за флагом `DETECTOR=stub|yolo`), проведено независимое ревью и устранены все критичные/средние замечания (48 быстрых тестов + 1 slow YOLO-тест пройдены, `ruff check` — 0 ошибок). Следующий шаг: Этап 5 (клиентская часть на React + Vite + TypeScript) или Этап 2 (обучение `yolo26n.pt` после загрузки датасета).
 
 ---
 
@@ -31,3 +31,6 @@
   - Подготовлены `data/data.yaml`, `data/README.md` и скрипт проверки разметки `scripts/validate_dataset.py`.
   - По TDD реализован модуль расчёта размеров, объёма, IoU и MAE (`backend/app/geometry.py`, `backend/tests/test_geometry.py`).
   - Проведено независимое ревью (`Independent Code Reviewer`): по замечаниям добавлена защита от `NaN`/`±inf` (`math.isfinite`), валидация `iou_threshold` и `yolo_norm_to_xyxy`, поля сумм ошибок для micro-average MAE и расширены тесты (30/30 `PASSED`, `ruff check` — 0 ошибок).
+- **2026-12-12 (`a780f81`, Шаг 4.1):** Реализован каркас FastAPI (`main.py`, `schemas.py`, `detector.py`, `detector_stub.py`, `test_api.py`), проверены `/health`, `/predict`, `/docs`, `/openapi.json`.
+- **2026-12-12 (`b25e833`, Шаг 4.2):** Установлены `ultralytics 8.4.235`, `torch 2.15.0`, `opencv-python-headless 5.1.0.95`. Проверена загрузка `yolo26n.pt` — веса доступны напрямую (fallback не потребовался). Реализован `detector_yolo.py` за флагом `DETECTOR=stub|yolo`, добавлен `@pytest.mark.slow` тест (`1 passed`).
+- **2026-12-12 (Шаг 4.3):** Проведено независимое ревью серверной части (`FastAPI Independent Reviewer`): исправлены `conf_threshold <= 1.0`, `ge=0.0` в `DetectionResult`, проверка `DecompressionBombError`, лимит файла 20 МБ, учёт `EXIF Orientation`, `run_in_threadpool` + `threading.Lock`, `allow_credentials=False`, строгая обработка `YOLO_MODEL_PATH` и `isort` в `pyproject.toml`. Итог: 48/48 быстрых тестов `PASSED`, `ruff check` — 0 ошибок.

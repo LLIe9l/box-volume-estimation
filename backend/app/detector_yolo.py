@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import os
+import threading
 from pathlib import Path
 from typing import Any
 
@@ -13,8 +14,9 @@ from app.detector import Detector, RawDetection
 
 logger = logging.getLogger(__name__)
 
+_PROJECT_ROOT = Path(__file__).resolve().parents[2]
+_DEFAULT_BEST_PATH = _PROJECT_ROOT / "models" / "best.pt"
 _DEFAULT_WEIGHTS_CANDIDATES: tuple[str, ...] = (
-    "models/best.pt",
     "yolo26n.pt",
     "yolo11n.pt",
     "yolov8n.pt",
@@ -23,15 +25,15 @@ _DEFAULT_WEIGHTS_CANDIDATES: tuple[str, ...] = (
 
 def resolve_model_candidates(custom_path: str | None = None) -> list[str]:
     """Формирует упорядоченный список кандидатов весов модели."""
-    candidates: list[str] = []
     if custom_path:
-        candidates.append(custom_path)
+        return [custom_path]
+
+    candidates: list[str] = []
+    if _DEFAULT_BEST_PATH.is_file():
+        candidates.append(str(_DEFAULT_BEST_PATH))
 
     for candidate in _DEFAULT_WEIGHTS_CANDIDATES:
-        if candidate == "models/best.pt":
-            if Path(candidate).is_file() and candidate not in candidates:
-                candidates.append(candidate)
-        elif candidate not in candidates:
+        if candidate not in candidates:
             candidates.append(candidate)
 
     return candidates
@@ -73,16 +75,18 @@ class YoloDetector(Detector):
             ) from last_exc
 
         self._model = loaded_model
+        self._lock = threading.Lock()
         self.model_name = selected_name
 
     def predict(self, image: Image.Image, conf_threshold: float = 0.25) -> list[RawDetection]:
         """Выполняет инференс на изображении и возвращает рамки в пикселях исходного кадра."""
-        results = self._model.predict(
-            source=image,
-            conf=conf_threshold,
-            iou=self.iou_threshold,
-            verbose=False,
-        )
+        with self._lock:
+            results = self._model.predict(
+                source=image,
+                conf=conf_threshold,
+                iou=self.iou_threshold,
+                verbose=False,
+            )
         if not results:
             return []
 

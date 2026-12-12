@@ -1,6 +1,9 @@
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+markers = [
+    "slow: медленные тесты с загрузкой реальных весов YOLO (не для CI по умолчанию)",
+]
 
 [tool.ruff]
 line-length = 100

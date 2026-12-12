@@ -49,6 +49,10 @@
 ### 4.2. Выходные данные и API (`POST /predict`)
 Сервер возвращает JSON со списком обнаруженных коробок и метаданными.
 
+**Контракт фронт ↔ бэк:**
+- Запрос `POST /predict` — `multipart/form-data` с полями: `file`, `height_cm`, `px_per_cm`, опционально `conf_threshold`.
+- Ответ — `PredictResponse` из `backend/app/schemas.py`, который зеркалится в `frontend/src/api/types.ts`. Любое изменение контракта вносится синхронно в оба файла.
+
 **Пример запроса (`multipart/form-data`):**
 - `file`: изображение `boxes.jpg`
 - `height_cm`: `20.0`

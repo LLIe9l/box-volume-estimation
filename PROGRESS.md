@@ -1,7 +1,7 @@
 # Журнал прогресса (PROGRESS.md)
 
 ## Текущий этап
-**Этап 4 (FastAPI + детектор) завершён** — реализован REST API (`GET /health`, `POST /predict`, `/docs`), подключён `YoloDetector` с весами `yolo26n.pt` (за флагом `DETECTOR=stub|yolo`), проведено независимое ревью и устранены все критичные/средние замечания (48 быстрых тестов + 1 slow YOLO-тест пройдены, `ruff check` — 0 ошибок). Следующий шаг: Этап 5 (клиентская часть на React + Vite + TypeScript) или Этап 2 (обучение `yolo26n.pt` после загрузки датасета).
+**Этап 5 (Клиентская часть на React + Vite + TypeScript) завершён** — реализован типизированный API-клиент, загрузка изображений, форма параметров, наложение рамок (`mapBboxToDisplay` с учётом `object-fit: contain`), сортируемая таблица с итоговым объёмом и экспорт CSV/JSON (14/14 тестов Vitest, `tsc`, `eslint` и `vite build` без ошибок). Следующий шаг: Этап 6 (E2E-проверка в браузере и скриншоты против `DETECTOR=stub`) или Этап 2 (обучение `yolo26n.pt` после загрузки датасета; ожидания по качеству детекции появятся после Этапа 2).
 
 ---
 
@@ -34,3 +34,4 @@
 - **2026-12-12 (`a780f81`, Шаг 4.1):** Реализован каркас FastAPI (`main.py`, `schemas.py`, `detector.py`, `detector_stub.py`, `test_api.py`), проверены `/health`, `/predict`, `/docs`, `/openapi.json`.
 - **2026-12-12 (`b25e833`, Шаг 4.2):** Установлены `ultralytics 8.4.235`, `torch 2.15.0`, `opencv-python-headless 5.1.0.95`. Проверена загрузка `yolo26n.pt` — веса доступны напрямую (fallback не потребовался). Реализован `detector_yolo.py` за флагом `DETECTOR=stub|yolo`, добавлен `@pytest.mark.slow` тест (`1 passed`).
 - **2026-12-12 (Шаг 4.3):** Проведено независимое ревью серверной части (`FastAPI Independent Reviewer`): исправлены `conf_threshold <= 1.0`, `ge=0.0` в `DetectionResult`, проверка `DecompressionBombError`, лимит файла 20 МБ, учёт `EXIF Orientation`, `run_in_threadpool` + `threading.Lock`, `allow_credentials=False`, строгая обработка `YOLO_MODEL_PATH` и `isort` в `pyproject.toml`. Итог: 48/48 быстрых тестов `PASSED`, `ruff check` — 0 ошибок.
+- **2026-12-12 (`3bdbb5c`, `096b613`, Шаги 5.1–5.3):** Реализована клиентская часть (`frontend/`): React 18 + Vite + TypeScript (`strict`, `noUncheckedIndexedAccess`), типизированный API-клиент (`src/api/client.ts`, `types.ts`), `UploadZone`, `ParamsForm`, `BboxOverlay` (`mapBboxToDisplay` для `object-fit: contain`), `ResultsTable` (сортировка + суммарный объём), `ExportButtons` (CSV с UTF-8 BOM и `;`, JSON). Пройдены 14/14 тестов Vitest, `tsc --noEmit`, `eslint .` и `vite build`. Ожидания по реальному качеству детекций появятся после дообучения модели на Этапе 2.

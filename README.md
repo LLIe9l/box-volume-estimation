@@ -8,9 +8,20 @@
 ## Подход
 
 1. Модель **YOLO26n** (один класс `box`) детектирует прямоугольные коробки на снимке сверху и возвращает ограничивающие рамки (`bbox`).
-2. По координатам рамки вычисляются ширина и длина в пикселях исходного изображения, которые переводятся в сантиметры через заданный масштаб `px_per_cm`.
+2. По координатам рамки вычисляются ширина и длина в пикселях исходного изображения, которые переводятся в сантиметры через масштаб `px_per_cm`.
 3. Объём каждой коробки рассчитывается по подходу **Use a Known Height**:
    `V = width_cm × length_cm × height_cm`, где `height_cm` задаётся пользователем.
+
+## Масштаб изображения
+
+Поддерживаются два способа задания масштаба в `POST /predict` и веб-интерфейсе:
+1. **Вручную (`px_per_cm`):** пользователь вводит количество пикселей на 1 сантиметр сцены (`px_per_cm_source: "manual"`).
+2. **Автоматически из EXIF (`camera_height_cm`):** если пользователь указывает физическую высоту камеры над плоскостью коробок (`camera_height_cm` в см), сервер извлекает из EXIF тег `FocalLengthIn35mmFilm` (`f_35mm`) и вычисляет масштаб по формуле:
+   ```text
+   f_px      = f_35mm * image_width_px / 36
+   px_per_cm = f_px / camera_height_cm
+   ```
+   *(Ограничения: формула верна для строго вертикальной съёмки; `FocalLengthIn35mmFilm` может быть округлён производителем камеры; `camera_height_cm` измеряется физически, так как EXIF его не содержит.)*
 
 ## Технологический стек
 
@@ -22,19 +33,19 @@
 
 ```text
 kyrsovaya/
-├── backend/           FastAPI + Ultralytics, /predict и /health, раздаёт статику
-│   ├── app/           main.py, schemas.py, detector*.py, geometry.py
+├── backend/
+│   ├── app/           main.py, schemas.py, detector*.py, geometry.py, exif.py
 │   ├── tests/         pytest-тесты (TDD)
 │   └── requirements.txt, pyproject.toml
-├── frontend/          статический UI (HTML/CSS/JS, без сборки)
+├── frontend/
 │   ├── index.html
 │   └── assets/{css/styles.css, js/{config,api,ui,main}.js}
 ├── scripts/           train.py, evaluate.py, measure_mae.py, validate_dataset.py
-├── data/              data.yaml, smoke.yaml, README.md (изображения и метки — в .gitignore)
+├── data/              data.yaml, README.md, metadata.csv (изображения/метки — в .gitignore)
 ├── docs/              TRAINING.md, RELEASES.md, screenshots/{ui-skeleton,ui-final}/
 ├── README.md, SPEC.md, PLAN.md, PROGRESS.md, AGENTS.md
 ├── .gitignore
-├── models/            (в .gitignore, веса — через Releases)
+├── models/            (в .gitignore)
 └── runs/              (в .gitignore)
 ```
 
@@ -70,16 +81,17 @@ cd backend
 
 ## Данные и веса модели
 
-- Правила сбора, разметки и структура выборок описаны в [data/README.md](data/README.md). Сами изображения и разметка (`data/images/`, `data/labels/`) не хранятся в Git (исключены в `.gitignore`).
+- Собственный датасет ещё не собран (открытые датасеты без известного масштаба не используются). Правила съёмки, замера `camera_height_cm`, разметки и шаблон `metadata.csv` описаны в [data/README.md](data/README.md).
+- Изображения и разметка (`data/images/`, `data/labels/`) не хранятся в Git (исключены в `.gitignore`).
 - Обученные веса `models/best.pt` будут опубликованы отдельно в GitHub Releases (тег `v0.1.0-model`). Подробная инструкция — в [docs/RELEASES.md](docs/RELEASES.md).
 
 ## Статус проекта
 
 **Готово:**
 - Документация (`SPEC.md`, `PLAN.md`, `PROGRESS.md`, `AGENTS.md`) и тренировочный пайплайн `scripts/{validate_dataset,train,evaluate,measure_mae}.py`.
-- Модуль расчёта линейных размеров, объёма и MAE (`backend/app/geometry.py`, 53 быстрых теста `pytest` + `ruff`).
-- FastAPI-сервер (`/`, `/assets`, `/health`, `/predict`, `/docs`) со стаб- и YOLO-детектором за флагом `DETECTOR=stub|yolo`.
-- Статический адаптивный фронтенд (`frontend/`): mobile-first, дизайн-токены, загрузка (клик + drag-and-drop), параметры с валидацией, SVG-оверлей bbox, карточки на мобильных / сортируемая таблица на десктопе, экспорт CSV (UTF-8 BOM, `;`, CRLF) и JSON.
+- Модуль расчёта размеров, объёма, масштаба и MAE (`backend/app/geometry.py`) + извлечение EXIF `FocalLengthIn35mmFilm` (`backend/app/exif.py`), 70 быстрых тестов `pytest` + `ruff`.
+- FastAPI-сервер (`/`, `/assets`, `/health`, `/predict`, `/docs`) со стаб- и YOLO-детектором за флагом `DETECTOR=stub|yolo` и поддержкой `camera_height_cm` / `px_per_cm_source`.
+- Статический адаптивный фронтенд (`frontend/`): mobile-first, дизайн-токены, загрузка, поля высоты/масштаба/высоты камеры, SVG-оверлей bbox, карточки на мобильных / сортируемая таблица на десктопе, экспорт CSV и JSON.
 - Репозиторий на GitHub: `https://github.com/LLIe9l/box-volume-estimation`.
 
 **В работе:**

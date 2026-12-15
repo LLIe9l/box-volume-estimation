@@ -11,9 +11,11 @@
   - Стиль кода: PEP 8 (проверка через `ruff` / `flake8`, форматирование `black` или `ruff format`).
   - Типизация: использовать type hints (`typing`, Pydantic-схемы для FastAPI).
   - Комментарии и docstrings: писать единообразно (предпочтительно на русском или английском в рамках одного модуля, с пояснением «почему», а не «что»).
-- **TypeScript / React (фронтенд):**
-  - Строгий режим TypeScript (`strict: true`), ESLint + Prettier.
-  - Компонентный подход, обработка состояний загрузки и ошибок.
+- **JavaScript / HTML / CSS (фронтенд):**
+  - Только чистый статический HTML + CSS + ES-модули JS (`frontend/index.html`, `frontend/assets/css/styles.css`, `frontend/assets/js/{config,api,ui,main}.js`).
+  - Запрещены React/Vite/TypeScript/npm/сборщики, Bootstrap, Tailwind, внешние CDN и шрифты.
+  - Никаких inline-стилей и inline-скриптов в `index.html`.
+  - Бэкенд FastAPI раздаёт фронтенд на `/` и `/assets`; не менять контракт `/predict` и `/health` без согласования.
 
 ## 3. Тестирование и контроль качества
 - **Переменная окружения `DETECTOR`:** `DETECTOR=stub|yolo` (по умолчанию `stub` для CI и быстрых тестов, `yolo` — для продакшена и локального демо с реальной моделью).
@@ -22,11 +24,10 @@
   - Быстрые Python-тесты (без медленных тестов YOLO): `pytest -m "not slow"`
   - Медленные тесты с реальной моделью YOLO: `pytest -m slow`
   - Линтер Python: `ruff check .`
-  - Фронтенд: `npm run lint` и `npm run build`
 - **Независимое ревью:** критичные модули (инференс YOLO, расчёт размеров и объёма) должны проходить ревью отдельным субагентом на соответствие `SPEC.md`; итоги фиксируются в `PROGRESS.md`.
-- **Проверка в браузере:** после сборки клиентской части обязательна проверка через Playwright (загрузка тестового изображения, проверка рамок, таблицы и скриншоты для ПЗ).
+- **Проверка в браузере:** после изменений UI обязательна проверка в браузере на `http://127.0.0.1:8000/` (загрузка изображения, проверка SVG-рамок, карточек/таблицы и экспорта CSV/JSON).
 
 ## 4. Предпочтительный стек
 - **ML / CV:** `ultralytics` (`yolo26n.pt`), `torch`, `torchvision`, `opencv-python`, `numpy`, `Pillow`.
 - **Backend:** `fastapi`, `uvicorn`, `pydantic`, `python-multipart`, `pytest`, `httpx`.
-- **Frontend:** `React`, `Vite`, `TypeScript`.
+- **Frontend:** Статический HTML5, CSS3 (design tokens, mobile-first), Vanilla JS (ES-модули).

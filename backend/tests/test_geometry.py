@@ -9,6 +9,7 @@ from app.geometry import (
     calculate_box_measurement,
     calculate_detections_mae,
     calculate_iou,
+    compute_px_per_cm,
     yolo_norm_to_xyxy,
 )
 
@@ -195,3 +196,30 @@ def test_calculate_detections_mae_greedy_matching_and_reordered():
     assert report.total_length_err_px == pytest.approx(6.0)
     assert report.mae_width_px == pytest.approx(3.0)
     assert report.mae_length_px == pytest.approx(3.0)
+
+
+def test_compute_px_per_cm_poco_f3():
+    """Расчёт px_per_cm для Poco F3 (f=26мм, width=4000px, H=50см)."""
+    px_per_cm = compute_px_per_cm(f_35mm=26.0, image_width_px=4000, camera_height_cm=50.0)
+    assert px_per_cm == pytest.approx(57.777777, rel=1e-4)
+
+
+@pytest.mark.parametrize("bad_height", [0.0, -10.0, math.nan])
+def test_compute_px_per_cm_invalid_height(bad_height: float):
+    """Некорректная высота камеры вызывает ValueError."""
+    with pytest.raises(ValueError, match="camera_height_cm"):
+        compute_px_per_cm(f_35mm=26.0, image_width_px=4000, camera_height_cm=bad_height)
+
+
+@pytest.mark.parametrize("bad_focal", [0.0, -26.0, math.nan])
+def test_compute_px_per_cm_invalid_focal(bad_focal: float):
+    """Некорректное фокусное расстояние вызывает ValueError."""
+    with pytest.raises(ValueError, match="f_35mm"):
+        compute_px_per_cm(f_35mm=bad_focal, image_width_px=4000, camera_height_cm=50.0)
+
+
+@pytest.mark.parametrize("bad_width", [0, -100])
+def test_compute_px_per_cm_invalid_width(bad_width: int):
+    """Некорректная ширина изображения вызывает ValueError."""
+    with pytest.raises(ValueError, match="image_width_px"):
+        compute_px_per_cm(f_35mm=26.0, image_width_px=bad_width, camera_height_cm=50.0)

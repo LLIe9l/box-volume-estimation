@@ -199,3 +199,22 @@ def calculate_detections_mae(
         total_width_err_px=total_w,
         total_length_err_px=total_l,
     )
+
+
+def compute_px_per_cm(
+    f_35mm: float,
+    image_width_px: int,
+    camera_height_cm: float,
+) -> float:
+    """Вычисляет масштаб: px_per_cm = (f_35mm * image_width_px / 36) / camera_height_cm."""
+    _ensure_finite(f_35mm, "f_35mm")
+    if f_35mm <= 0:
+        raise ValueError("Параметр f_35mm должен быть строго больше 0.")
+    if image_width_px <= 0:
+        raise ValueError("Параметр image_width_px должен быть строго больше 0.")
+    _ensure_finite(camera_height_cm, "camera_height_cm")
+    if camera_height_cm <= 0:
+        raise ValueError("Параметр camera_height_cm должен быть строго больше 0.")
+
+    f_px = f_35mm * image_width_px / 36.0
+    return f_px / camera_height_cm

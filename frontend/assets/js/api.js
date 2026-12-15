@@ -1,4 +1,4 @@
-import { DEFAULT_TIMEOUT_MS, getApiBaseUrl } from './config.js';
+import { API_BASE_URL, DEFAULT_TIMEOUT_MS } from './config.js';
 
 export class ApiError extends Error {
   constructor(message, status = null) {
@@ -29,12 +29,17 @@ function extractErrorMessage(payload, status) {
   return `Ошибка запроса (${status}).`;
 }
 
-async function fetchWithTimeout(url, init, timeoutMs = DEFAULT_TIMEOUT_MS) {
+export async function predict(formData) {
   const controller = new AbortController();
-  const timerId = window.setTimeout(() => controller.abort(), timeoutMs);
+  const timerId = window.setTimeout(() => controller.abort(), DEFAULT_TIMEOUT_MS);
 
+  let response;
   try {
-    return await fetch(url, { ...init, signal: controller.signal });
+    response = await fetch(`${API_BASE_URL}/predict`, {
+      method: 'POST',
+      body: formData,
+      signal: controller.signal,
+    });
   } catch (err) {
     if (err instanceof DOMException && err.name === 'AbortError') {
       throw new ApiError('Превышено время ожидания ответа от сервера.', null);
@@ -43,9 +48,7 @@ async function fetchWithTimeout(url, init, timeoutMs = DEFAULT_TIMEOUT_MS) {
   } finally {
     window.clearTimeout(timerId);
   }
-}
 
-async function parseJsonResponse(response) {
   let data = null;
   const contentType = response.headers.get('content-type') || '';
   if (contentType.includes('application/json')) {
@@ -61,18 +64,4 @@ async function parseJsonResponse(response) {
   }
 
   return data;
-}
-
-export async function health(timeoutMs = DEFAULT_TIMEOUT_MS) {
-  const response = await fetchWithTimeout(`${getApiBaseUrl()}/health`, { method: 'GET' }, timeoutMs);
-  return parseJsonResponse(response);
-}
-
-export async function predict(formData, timeoutMs = DEFAULT_TIMEOUT_MS) {
-  const response = await fetchWithTimeout(
-    `${getApiBaseUrl()}/predict`,
-    { method: 'POST', body: formData },
-    timeoutMs,
-  );
-  return parseJsonResponse(response);
 }

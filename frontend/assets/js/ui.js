@@ -12,21 +12,21 @@ const TABLE_COLUMNS = [
   { key: 'volume_cm3', label: 'Объём (см³)' },
 ];
 
-export function formatNumber(value, decimals = 2) {
+function formatNumber(value, decimals = 2) {
   if (typeof value !== 'number' || !Number.isFinite(value)) {
     return '—';
   }
   return value.toFixed(decimals);
 }
 
-export function formatConfidence(confidence) {
+function formatConfidence(confidence) {
   if (typeof confidence !== 'number' || !Number.isFinite(confidence)) {
     return '—';
   }
   return `${(confidence * 100).toFixed(1)}%`;
 }
 
-export function formatFileSizeMb(bytes) {
+function formatFileSizeMb(bytes) {
   if (typeof bytes !== 'number' || !Number.isFinite(bytes)) {
     return '—';
   }
@@ -41,7 +41,8 @@ function escapeCsvCell(value) {
   return str;
 }
 
-export function buildExportFilename(ext, date = new Date()) {
+export function buildExportFilename(ext) {
+  const date = new Date();
   const pad = (n) => String(n).padStart(2, '0');
   const stamp = [
     date.getFullYear(),

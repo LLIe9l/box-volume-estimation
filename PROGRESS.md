@@ -53,3 +53,9 @@
   - Применены установленные скиллы (`generic-static-ux-designer`, `generic-static-design-system`, `mobile-first-design`, `responsive-web-design`, `interaction-design`, `agent-accessibility-expert`, `design-review`, `generic-static-code-reviewer`): mobile-first (320–1440 px), дизайн-токены, `prefers-color-scheme: dark`, `prefers-reduced-motion`, `tabular-nums`, карточки на `<768px` / таблица на `>=768px`, skeleton, WCAG 2.1 AA.
   - Пройдены 53/53 быстрых теста `pytest` (включая `test_frontend_static_serving`), `ruff check` — 0 ошибок, браузерная проверка на 320/375/768/1280 и сняты 7 скриншотов в `docs/screenshots/ui-final/`.
   - Следующие шаги: сбор и разметка датасета (`data/images/`, `data/labels/`) → обучение `YOLO26n` на RTX 3060 → расчёт `mAP50` и `MAE`.
+- **2026-12-15 (`0df3360`, `08fbfac`, `dcd1bfa`, `623e428`, `e30690b`, EXIF-масштаб и ревизия кода):**
+  - Проведена ревизия кода на простоту: удалена неиспользуемая `health()` и лишние обёртки в `frontend/assets/js/api.js`, упрощён `config.js` до `API_BASE_URL = ''`, убраны лишние `export` и параметр `date` в `ui.js`.
+  - Реализовано извлечение `FocalLengthIn35mmFilm` (`backend/app/exif.py`, Pillow) и `compute_px_per_cm` (`backend/app/geometry.py`).
+  - В `POST /predict` добавлено опциональное поле `camera_height_cm` и поле ответа `px_per_cm_source: "manual" | "exif"`; в UI добавлено поле «Высота камеры над коробками (см)» и вывод источника масштаба.
+  - Обновлены `data/metadata.csv` и `data/README.md`. Пройдены 70/70 быстрых тестов `pytest`, `ruff check` — 0 ошибок, браузерная проверка EXIF-сценария.
+  - Статус данных: собственный датасет ещё не собран (Roboflow не используется), обучение не запускалось. Следующие шаги: сбор и разметка датасета → обучение `YOLO26n` → `mAP50` и `MAE`.

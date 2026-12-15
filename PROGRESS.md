@@ -48,3 +48,8 @@
   - Созданы `scripts/train.py`, `scripts/evaluate.py`, `scripts/measure_mae.py`, `data/smoke.yaml`, `docs/TRAINING.md`.
   - В `.gitignore` добавлена папка `models/`.
   - Написаны unit-тесты `backend/tests/test_measure_mae.py` (52/52 быстрых тестов `pytest -m "not slow"` `PASSED`, `ruff check` — 0 ошибок). Проверены CLI `--help`. Обучение не запускалось — ожидаем размеченный датасет.
+- **2026-12-15 (`226a1c8`, Переделка фронтенда на статический стек + UX-скиллы):**
+  - Фронтенд перенесён с React/Vite/TS на чистый статический HTML/CSS/JS (`frontend/index.html`, `frontend/assets/{css/styles.css, js/{config,api,ui,main}.js}`). FastAPI раздаёт его на `/` и `/assets` (`http://127.0.0.1:8000/`).
+  - Применены установленные скиллы (`generic-static-ux-designer`, `generic-static-design-system`, `mobile-first-design`, `responsive-web-design`, `interaction-design`, `agent-accessibility-expert`, `design-review`, `generic-static-code-reviewer`): mobile-first (320–1440 px), дизайн-токены, `prefers-color-scheme: dark`, `prefers-reduced-motion`, `tabular-nums`, карточки на `<768px` / таблица на `>=768px`, skeleton, WCAG 2.1 AA.
+  - Пройдены 53/53 быстрых теста `pytest` (включая `test_frontend_static_serving`), `ruff check` — 0 ошибок, браузерная проверка на 320/375/768/1280 и сняты 7 скриншотов в `docs/screenshots/ui-final/`.
+  - Следующие шаги: сбор и разметка датасета (`data/images/`, `data/labels/`) → обучение `YOLO26n` на RTX 3060 → расчёт `mAP50` и `MAE`.

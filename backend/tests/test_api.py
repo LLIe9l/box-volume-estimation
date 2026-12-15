@@ -169,6 +169,20 @@ def test_predict_decompression_bomb_returns_422(
     assert resp.status_code == 422
 
 
+def test_frontend_static_serving(client: TestClient):
+    """Проверка раздачи статического фронтенда на / и /assets/*."""
+    index_resp = client.get("/")
+    assert index_resp.status_code == 200
+    assert "text/html" in index_resp.headers.get("content-type", "")
+    assert "assets/js/main.js" in index_resp.text
+
+    css_resp = client.get("/assets/css/styles.css")
+    assert css_resp.status_code == 200
+
+    js_resp = client.get("/assets/js/main.js")
+    assert js_resp.status_code == 200
+
+
 @pytest.mark.parametrize(
     ("filename", "payload", "content_type"),
     [

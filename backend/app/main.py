@@ -7,10 +7,13 @@ import math
 import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 from app.detector import Detector
@@ -19,6 +22,8 @@ from app.geometry import calculate_box_measurement
 from app.schemas import DetectionResult, HealthResponse, PredictResponse
 
 MAX_IMAGE_SIZE_BYTES = 20 * 1024 * 1024  # 20 МБ
+_FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
+_FRONTEND_ASSETS_DIR = _FRONTEND_DIR / "assets"
 
 
 def _build_detector() -> Detector:
@@ -62,6 +67,20 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+
+    if _FRONTEND_ASSETS_DIR.is_dir():
+        app.mount(
+            "/assets",
+            StaticFiles(directory=str(_FRONTEND_ASSETS_DIR)),
+            name="assets",
+        )
+
+    @app.get("/", include_in_schema=False)
+    def serve_frontend() -> FileResponse:
+        index_path = _FRONTEND_DIR / "index.html"
+        if not index_path.is_file():
+            raise HTTPException(status_code=404, detail="Frontend index.html не найден.")
+        return FileResponse(index_path)
 
     @app.get("/health", response_model=HealthResponse, tags=["system"])
     def health_check(request: Request) -> HealthResponse:

@@ -13,7 +13,7 @@
 
 - **ML / CV:** Ultralytics `YOLO26n`, PyTorch, OpenCV, Pillow, NumPy
 - **Backend:** FastAPI, Uvicorn, Pydantic, Pytest, Ruff
-- **Frontend:** React 18, Vite, TypeScript, Vitest, React Testing Library
+- **Frontend:** Статический HTML + CSS + JavaScript (ES-модули, SVG-оверлей, без сборщиков и внешних библиотек; раздаётся самим FastAPI)
 
 ## Структура репозитория
 
@@ -26,13 +26,15 @@
 │   └── requirements.txt    # Зафиксированные зависимости Python
 ├── data/                   # Конфигурация и инструкция по подготовке датасета
 │   ├── data.yaml           # Конфигурация YOLO (1 класс: box)
+│   ├── smoke.yaml          # Конфиг для smoke-обучения
 │   └── README.md           # Правила съёмки, разметки и split (70/15/15)
 ├── docs/                   # Документация проекта и инструкции по релизам
-│   └── RELEASES.md         # Инструкция по публикации весов в GitHub Releases
-├── frontend/               # Клиентская часть (React + Vite + TypeScript)
-│   ├── src/                # Компоненты, API-клиент, утилиты, тесты
-│   └── .env.example        # Пример переменных окружения фронтенда
-├── scripts/                # Вспомогательные скрипты (validate_dataset.py)
+│   ├── RELEASES.md         # Инструкция по публикации весов в GitHub Releases
+│   └── TRAINING.md         # Документация по обучению и оценке модели
+├── frontend/               # Статическая клиентская часть (HTML + CSS + JS)
+│   ├── index.html          # Разметка страницы
+│   └── assets/             # css/styles.css и js/{config,api,ui,main}.js
+├── scripts/                # Скрипты валидации, обучения и оценки MAE
 ├── AGENTS.md               # Правила разработки и тестирования
 ├── PLAN.md                 # План реализации по этапам
 ├── PROGRESS.md             # Журнал прогресса и метрик
@@ -41,46 +43,32 @@
 
 ## Быстрый старт
 
-### 1. Серверная часть (FastAPI)
+Отдельная сборка или запуск фронтенда не требуются — FastAPI раздаёт интерфейс на `/` и статические файлы на `/assets`.
 
 Из корня репозитория:
-```bash
+```powershell
 python -m venv .venv
-# Windows PowerShell:
-.venv\Scripts\Activate.ps1
-# Linux / macOS:
-# source .venv/bin/activate
-
+.\.venv\Scripts\Activate.ps1
 pip install -r backend/requirements.txt
+
 cd backend
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+$env:DETECTOR='stub'   # или 'yolo' для инференса моделью
+..\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Swagger UI доступен по адресу: `http://localhost:8000/docs`.
+После запуска:
+- Веб-приложение: `http://127.0.0.1:8000/`
+- Swagger UI: `http://127.0.0.1:8000/docs`
 
 **Переменные окружения бэкенда:**
 - `DETECTOR=stub|yolo` — режим детектора (`stub` по умолчанию для быстрых тестов и разработки интерфейса; `yolo` для инференса реальной моделью).
 - `YOLO_MODEL_PATH` — необязательный путь к весам `.pt` (по умолчанию используется `models/best.pt`, затем `yolo26n.pt`).
 
-### 2. Клиентская часть (React + Vite + TypeScript)
+### Запуск тестов
 
-```bash
-cd frontend
-cp .env.example .env
-npm install
-npm run dev
-```
-
-Приложение откроется на `http://localhost:5173`. Переменная `VITE_API_URL` задаётся в `frontend/.env` (см. `frontend/.env.example`, по умолчанию `http://localhost:8000`).
-
-### 3. Запуск тестов
-
-```bash
-# Backend (быстрые тесты без загрузки весов YOLO)
-pytest -m "not slow" backend/tests
-
-# Frontend
-cd frontend && npm test
+```powershell
+cd backend
+..\.venv\Scripts\python.exe -m pytest -m "not slow"
 ```
 
 ## Данные и веса модели
@@ -91,15 +79,15 @@ cd frontend && npm test
 ## Статус проекта
 
 **Готово:**
-- Документация (`SPEC.md`, `PLAN.md`, `PROGRESS.md`, `AGENTS.md`) и скрипт валидации датасета `scripts/validate_dataset.py`.
-- Модуль расчёта линейных размеров, объёма и MAE (`backend/app/geometry.py`, 30 unit-тестов).
-- FastAPI-сервер (`/health`, `/predict`, `/docs`) со стаб- и YOLO-детектором за флагом `DETECTOR=stub|yolo` (48 быстрых тестов + 1 slow-тест `yolo26n.pt`).
-- Клиентская часть на React + Vite + TypeScript (загрузка, параметры, наложение рамок `object-fit: contain`, сортируемая таблица, экспорт CSV/JSON, 14 тестов Vitest).
+- Документация (`SPEC.md`, `PLAN.md`, `PROGRESS.md`, `AGENTS.md`) и скрипты `scripts/{validate_dataset,train,evaluate,measure_mae}.py`.
+- Модуль расчёта линейных размеров, объёма и MAE (`backend/app/geometry.py`).
+- FastAPI-сервер (`/`, `/assets`, `/health`, `/predict`, `/docs`) со стаб- и YOLO-детектором за флагом `DETECTOR=stub|yolo`.
+- Статический фронтенд (`frontend/`): загрузка (клик + drag-and-drop), параметры с валидацией, SVG-оверлей bbox поверх фото, сортируемая таблица с суммарным объёмом, экспорт CSV (UTF-8 BOM, `;`, CRLF) и JSON.
 
 **В работе:**
 - Сбор и ручная разметка собственного датасета (60–100 снимков сверху).
 - Дообучение `YOLO26n` на локальной CUDA (RTX 3060), оценка `mAP50` и `MAE` на `test`.
-- E2E-проверка в браузере (Playwright), подготовка пояснительной записки и деплой (Hugging Face Spaces + Vercel).
+- Подготовка пояснительной записки и деплой.
 
 ## Лицензия
 

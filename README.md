@@ -2,6 +2,9 @@
 
 Курсовой проект: веб-приложение с ML-бэкендом для автоматического обнаружения прямоугольных коробок на снимках сверху (top-down view), измерения их длины и ширины в сантиметрах по известному масштабу и расчёта объёма.
 
+- Репозиторий: [https://github.com/LLIe9l/box-volume-estimation](https://github.com/LLIe9l/box-volume-estimation)
+- Скриншоты интерфейса: [docs/screenshots/ui-final/](docs/screenshots/ui-final/)
+
 ## Подход
 
 1. Модель **YOLO26n** (один класс `box`) детектирует прямоугольные коробки на снимке сверху и возвращает ограничивающие рамки (`bbox`).
@@ -18,27 +21,21 @@
 ## Структура репозитория
 
 ```text
-.
-├── backend/                # Серверная часть (FastAPI + детектор + геометрия)
-│   ├── app/                # main.py, schemas.py, geometry.py, detector*.py
-│   ├── tests/              # Unit- и API-тесты (pytest)
-│   ├── pyproject.toml      # Настройки pytest и ruff
-│   └── requirements.txt    # Зафиксированные зависимости Python
-├── data/                   # Конфигурация и инструкция по подготовке датасета
-│   ├── data.yaml           # Конфигурация YOLO (1 класс: box)
-│   ├── smoke.yaml          # Конфиг для smoke-обучения
-│   └── README.md           # Правила съёмки, разметки и split (70/15/15)
-├── docs/                   # Документация проекта и инструкции по релизам
-│   ├── RELEASES.md         # Инструкция по публикации весов в GitHub Releases
-│   └── TRAINING.md         # Документация по обучению и оценке модели
-├── frontend/               # Статическая клиентская часть (HTML + CSS + JS)
-│   ├── index.html          # Разметка страницы
-│   └── assets/             # css/styles.css и js/{config,api,ui,main}.js
-├── scripts/                # Скрипты валидации, обучения и оценки MAE
-├── AGENTS.md               # Правила разработки и тестирования
-├── PLAN.md                 # План реализации по этапам
-├── PROGRESS.md             # Журнал прогресса и метрик
-└── SPEC.md                 # Спецификация требований и контрактов API
+kyrsovaya/
+├── backend/           FastAPI + Ultralytics, /predict и /health, раздаёт статику
+│   ├── app/           main.py, schemas.py, detector*.py, geometry.py
+│   ├── tests/         pytest-тесты (TDD)
+│   └── requirements.txt, pyproject.toml
+├── frontend/          статический UI (HTML/CSS/JS, без сборки)
+│   ├── index.html
+│   └── assets/{css/styles.css, js/{config,api,ui,main}.js}
+├── scripts/           train.py, evaluate.py, measure_mae.py, validate_dataset.py
+├── data/              data.yaml, smoke.yaml, README.md (изображения и метки — в .gitignore)
+├── docs/              TRAINING.md, RELEASES.md, screenshots/{ui-skeleton,ui-final}/
+├── README.md, SPEC.md, PLAN.md, PROGRESS.md, AGENTS.md
+├── .gitignore
+├── models/            (в .gitignore, веса — через Releases)
+└── runs/              (в .gitignore)
 ```
 
 ## Быстрый старт
@@ -53,7 +50,7 @@ pip install -r backend/requirements.txt
 
 cd backend
 $env:DETECTOR='stub'   # или 'yolo' для инференса моделью
-..\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+..\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
 После запуска:
@@ -73,16 +70,17 @@ cd backend
 
 ## Данные и веса модели
 
-- Правила сбора, разметки и структура выборок описаны в [data/README.md](data/README.md). Сами изображения и разметка (`data/images/`, `data/labels/`) не хранятся в Git.
+- Правила сбора, разметки и структура выборок описаны в [data/README.md](data/README.md). Сами изображения и разметка (`data/images/`, `data/labels/`) не хранятся в Git (исключены в `.gitignore`).
 - Обученные веса `models/best.pt` будут опубликованы отдельно в GitHub Releases (тег `v0.1.0-model`). Подробная инструкция — в [docs/RELEASES.md](docs/RELEASES.md).
 
 ## Статус проекта
 
 **Готово:**
-- Документация (`SPEC.md`, `PLAN.md`, `PROGRESS.md`, `AGENTS.md`) и скрипты `scripts/{validate_dataset,train,evaluate,measure_mae}.py`.
-- Модуль расчёта линейных размеров, объёма и MAE (`backend/app/geometry.py`).
+- Документация (`SPEC.md`, `PLAN.md`, `PROGRESS.md`, `AGENTS.md`) и тренировочный пайплайн `scripts/{validate_dataset,train,evaluate,measure_mae}.py`.
+- Модуль расчёта линейных размеров, объёма и MAE (`backend/app/geometry.py`, 53 быстрых теста `pytest` + `ruff`).
 - FastAPI-сервер (`/`, `/assets`, `/health`, `/predict`, `/docs`) со стаб- и YOLO-детектором за флагом `DETECTOR=stub|yolo`.
-- Статический фронтенд (`frontend/`): загрузка (клик + drag-and-drop), параметры с валидацией, SVG-оверлей bbox поверх фото, сортируемая таблица с суммарным объёмом, экспорт CSV (UTF-8 BOM, `;`, CRLF) и JSON.
+- Статический адаптивный фронтенд (`frontend/`): mobile-first, дизайн-токены, загрузка (клик + drag-and-drop), параметры с валидацией, SVG-оверлей bbox, карточки на мобильных / сортируемая таблица на десктопе, экспорт CSV (UTF-8 BOM, `;`, CRLF) и JSON.
+- Репозиторий на GitHub: `https://github.com/LLIe9l/box-volume-estimation`.
 
 **В работе:**
 - Сбор и ручная разметка собственного датасета (60–100 снимков сверху).

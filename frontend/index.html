@@ -85,6 +85,23 @@
               </div>
 
               <div class="field">
+                <label for="camera-height-cm">Высота камеры над коробками (см)</label>
+                <input
+                  id="camera-height-cm"
+                  name="camera_height_cm"
+                  type="text"
+                  inputmode="decimal"
+                  placeholder="Например, 50"
+                  aria-invalid="false"
+                  aria-describedby="camera-height-hint camera-height-error"
+                />
+                <span id="camera-height-hint" class="field-hint">
+                  Оставьте пустым, если вводите масштаб вручную
+                </span>
+                <span id="camera-height-error" class="field-error" role="alert" hidden></span>
+              </div>
+
+              <div class="field">
                 <label for="px-per-cm">Масштаб изображения (px/см)</label>
                 <input
                   id="px-per-cm"

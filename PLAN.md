@@ -95,4 +95,5 @@
 ## Amendments (2026-12-15)
 - **Этап 5 (Клиентская часть) обновлён:** первоначальное решение с React + Vite + TypeScript заменено на статический HTML + CSS + JS (ES-модули) в `frontend/` с раздачей через FastAPI (`/` и `/assets`).
 - **Этап 6 (E2E-проверка):** пройдена проверка в браузере против `DETECTOR=stub` на `http://127.0.0.1:8000/` (брейкпоинты 320/375/768/1280, скриншоты в `docs/screenshots/ui-final/`).
-- **Этап 2 (Обучение):** тренировочный и оценочный пайплайн (`scripts/train.py`, `evaluate.py`, `measure_mae.py`, `data/smoke.yaml`, `docs/TRAINING.md`) подготовлен; ожидается сбор и разметка датасета.
+- **Этап 2 (Обучение):** тренировочный и оценочный пайплайн (`scripts/train.py`, `evaluate.py`, `measure_mae.py`, `data/smoke.yaml`, `docs/TRAINING.md`) подготовлен; собственный датасет ещё не собран, обучение не запускалось.
+- **Этап 3–5 (EXIF-масштаб):** добавлено извлечение `FocalLengthIn35mmFilm` (`backend/app/exif.py`), `compute_px_per_cm` (`geometry.py`), опциональное поле `camera_height_cm` и `px_per_cm_source` в `/predict` и UI, а также шаблон `data/metadata.csv`.

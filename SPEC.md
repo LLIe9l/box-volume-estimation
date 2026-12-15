@@ -114,3 +114,11 @@
 | **Заключение** | Подведены итоги: достижение цели, метрики, ошибки, пользователи, ограничения, развитие. |
 | **Источники** | Перечислены литература/документация, модель и веса, ИИ-агенты (название, модель, задачи). |
 | **Приложения** | Подготовлены: 1) ссылка на сайт, 2) GitHub, 3) Swagger/OpenAPI, 4) архив исходников (≤ 3 ГБ), 5) скан ПЗ/задания, 6) видео для пользователя, 7) видео/презентация для разработчика. |
+
+---
+
+## Amendments (2026-12-15)
+- **Замена стека фронтенда:** вместо React 18 + Vite + TypeScript реализован чистый статический фронтенд (`frontend/index.html`, `frontend/assets/css/styles.css`, `frontend/assets/js/{config,api,ui,main}.js`) без сборщиков, `npm`, Bootstrap/Tailwind и внешних CDN.
+- **Раздача статики через FastAPI:** `backend/app/main.py` отдаёт `frontend/index.html` по `GET /` и статику по `/assets`; приложение работает на едином origin `http://127.0.0.1:8000/`.
+- **UX и доступность:** применены mobile-first вёрстка (карточки коробок на `<768px`, таблица с сортировкой на `>=768px`), дизайн-токены, `prefers-color-scheme: dark`, `prefers-reduced-motion`, `tabular-nums`, skeleton-загрузка и WCAG 2.1 AA (`aria-live`, `role="alert"`, `aria-invalid`, `:focus-visible`).
+- **Контракт API:** `/predict` и `/health` не менялись.

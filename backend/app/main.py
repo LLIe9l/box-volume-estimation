@@ -18,7 +18,8 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 
 from app.detector import Detector
 from app.detector_stub import StubDetector
-from app.geometry import calculate_box_measurement
+from app.exif import read_focal_length_35mm
+from app.geometry import calculate_box_measurement, compute_px_per_cm
 from app.schemas import DetectionResult, HealthResponse, PredictResponse
 
 MAX_IMAGE_SIZE_BYTES = 20 * 1024 * 1024  # 20 МБ
@@ -96,7 +97,14 @@ def create_app() -> FastAPI:
         request: Request,
         file: UploadFile = File(..., description="Изображение со снимком сверху"),  # noqa: B008
         height_cm: float = Form(..., gt=0.0, description="Известная высота коробки (см)"),
-        px_per_cm: float = Form(..., gt=0.0, description="Масштаб изображения (px/cm)"),
+        px_per_cm: float | None = Form(
+            default=None, gt=0.0, description="Масштаб изображения (px/cm)"
+        ),
+        camera_height_cm: float | None = Form(
+            default=None,
+            gt=0.0,
+            description="Физическая высота камеры над плоскостью коробок (см)",
+        ),
         conf_threshold: float = Form(
             0.25, gt=0.0, le=1.0, description="Порог уверенности детекции"
         ),
@@ -104,13 +112,20 @@ def create_app() -> FastAPI:
         for val, name in (
             (height_cm, "height_cm"),
             (px_per_cm, "px_per_cm"),
+            (camera_height_cm, "camera_height_cm"),
             (conf_threshold, "conf_threshold"),
         ):
-            if not math.isfinite(val):
+            if val is not None and not math.isfinite(val):
                 raise HTTPException(
                     status_code=422,
                     detail=f"Параметр {name} должен быть конечным числом.",
                 )
+
+        if camera_height_cm is None and px_per_cm is None:
+            raise HTTPException(
+                status_code=422,
+                detail="Укажите px_per_cm или camera_height_cm.",
+            )
 
         raw_bytes = await file.read(MAX_IMAGE_SIZE_BYTES + 1)
         if not raw_bytes:
@@ -143,6 +158,23 @@ def create_app() -> FastAPI:
                 detail="Размеры изображения должны быть положительными.",
             )
 
+        if camera_height_cm is not None:
+            f_35mm = read_focal_length_35mm(raw_bytes)
+            if f_35mm is None:
+                raise HTTPException(
+                    status_code=422,
+                    detail=(
+                        "В EXIF изображения нет FocalLengthIn35mmFilm; "
+                        "введите px_per_cm вручную"
+                    ),
+                )
+            effective_px_per_cm = compute_px_per_cm(f_35mm, img_w, camera_height_cm)
+            px_per_cm_source = "exif"
+        else:
+            assert px_per_cm is not None
+            effective_px_per_cm = px_per_cm
+            px_per_cm_source = "manual"
+
         detector: Detector = request.app.state.detector
         raw_detections = await run_in_threadpool(detector.predict, image, conf_threshold)
 
@@ -151,7 +183,7 @@ def create_app() -> FastAPI:
             try:
                 measurement = calculate_box_measurement(
                     bbox_xyxy=raw.bbox_xyxy,
-                    px_per_cm=px_per_cm,
+                    px_per_cm=effective_px_per_cm,
                     height_cm=height_cm,
                 )
             except ValueError as exc:
@@ -175,7 +207,8 @@ def create_app() -> FastAPI:
             image_width=img_w,
             image_height=img_h,
             height_cm=height_cm,
-            px_per_cm=px_per_cm,
+            px_per_cm=round(effective_px_per_cm, 4),
+            px_per_cm_source=px_per_cm_source,
             count=len(detections),
             detections=detections,
         )

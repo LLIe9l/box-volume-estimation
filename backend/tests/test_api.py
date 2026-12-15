@@ -7,6 +7,7 @@ import io
 import pytest
 from fastapi.testclient import TestClient
 from PIL import Image
+from PIL.ExifTags import IFD
 
 from app.main import create_app
 
@@ -63,6 +64,7 @@ def test_predict_success(client: TestClient):
     assert body["image_height"] == 720
     assert body["height_cm"] == pytest.approx(20.0)
     assert body["px_per_cm"] == pytest.approx(10.0)
+    assert body["px_per_cm_source"] == "manual"
     assert body["count"] == 2
     assert len(body["detections"]) == 2
 
@@ -181,6 +183,66 @@ def test_frontend_static_serving(client: TestClient):
 
     js_resp = client.get("/assets/js/main.js")
     assert js_resp.status_code == 200
+
+
+def _make_jpeg_with_focal(width: int, height: int, focal_35mm: int) -> bytes:
+    """Создаёт JPEG с тегом FocalLengthIn35mmFilm в EXIF."""
+    img = Image.new("RGB", (width, height), color=(230, 230, 230))
+    exif = Image.Exif()
+    exif[IFD.Exif] = {0xA405: focal_35mm}
+    buf = io.BytesIO()
+    img.save(buf, format="JPEG", exif=exif)
+    return buf.getvalue()
+
+
+def test_predict_auto_px_per_cm_from_exif(client: TestClient):
+    """При переданном camera_height_cm и наличии EXIF масштаб вычисляется автоматически."""
+    img_bytes = _make_jpeg_with_focal(1280, 720, focal_35mm=26)
+    resp = client.post(
+        "/predict",
+        files={"file": ("poco.jpg", img_bytes, "image/jpeg")},
+        data={"height_cm": "20.0", "camera_height_cm": "50.0"},
+    )
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["px_per_cm_source"] == "exif"
+    # (26 * 1280 / 36) / 50 = 18.4889
+    assert body["px_per_cm"] == pytest.approx(18.4889, rel=1e-3)
+    assert body["count"] == 2
+
+
+def test_predict_camera_height_without_exif_returns_422(client: TestClient):
+    """Если задан camera_height_cm, но EXIF-тега нет, возвращается 422."""
+    img_bytes = _make_png_bytes(800, 600)
+    resp = client.post(
+        "/predict",
+        files={"file": ("no_exif.png", img_bytes, "image/png")},
+        data={"height_cm": "20.0", "camera_height_cm": "50.0"},
+    )
+    assert resp.status_code == 422
+    assert "FocalLengthIn35mmFilm" in resp.json()["detail"]
+
+
+def test_predict_missing_both_scale_params_returns_422(client: TestClient):
+    """Если не переданы ни px_per_cm, ни camera_height_cm, возвращается 422."""
+    img_bytes = _make_png_bytes(800, 600)
+    resp = client.post(
+        "/predict",
+        files={"file": ("test.png", img_bytes, "image/png")},
+        data={"height_cm": "20.0"},
+    )
+    assert resp.status_code == 422
+
+
+def test_predict_invalid_camera_height_returns_422(client: TestClient):
+    """Отрицательная или нулевая camera_height_cm возвращает 422."""
+    img_bytes = _make_png_bytes(800, 600)
+    resp = client.post(
+        "/predict",
+        files={"file": ("test.png", img_bytes, "image/png")},
+        data={"height_cm": "20.0", "camera_height_cm": "0"},
+    )
+    assert resp.status_code == 422
 
 
 @pytest.mark.parametrize(

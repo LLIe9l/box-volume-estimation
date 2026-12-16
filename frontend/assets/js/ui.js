@@ -226,7 +226,7 @@ function renderSvgOverlay(container, result, previewUrl, selectedId, onSelect) {
     labelBg.setAttribute('y', String(labelY));
     labelBg.setAttribute('width', String(labelWidth));
     labelBg.setAttribute('height', String(labelHeight));
-    labelBg.setAttribute('rx', '3');
+    labelBg.setAttribute('rx', '0');
 
     const text = document.createElementNS(SVG_NS, 'text');
     text.classList.add('bbox-label-text');
@@ -235,7 +235,25 @@ function renderSvgOverlay(container, result, previewUrl, selectedId, onSelect) {
     text.setAttribute('font-size', String(labelFontSize));
     text.textContent = labelText;
 
-    group.append(rect, labelBg, text);
+    group.append(rect);
+    const tickLen = Math.max(8, Math.round(minSide * 0.015));
+    const corners = [
+      [x1 - tickLen, y1, x1 + tickLen, y1],
+      [x1, y1 - tickLen, x1, y1 + tickLen],
+      [x2 - tickLen, y2, x2 + tickLen, y2],
+      [x2, y2 - tickLen, x2, y2 + tickLen],
+    ];
+    for (const [cx1, cy1, cx2, cy2] of corners) {
+      const tick = document.createElementNS(SVG_NS, 'line');
+      tick.classList.add('bbox-tick');
+      tick.setAttribute('x1', String(cx1));
+      tick.setAttribute('y1', String(cy1));
+      tick.setAttribute('x2', String(cx2));
+      tick.setAttribute('y2', String(cy2));
+      tick.setAttribute('stroke-width', String(Math.max(1.5, strokeWidth * 0.75)));
+      group.appendChild(tick);
+    }
+    group.append(labelBg, text);
     group.addEventListener('click', () => onSelect(det.id));
     group.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {

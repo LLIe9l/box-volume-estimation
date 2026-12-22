@@ -22,9 +22,11 @@ def read_focal_length_35mm(image_bytes: bytes) -> float | None:
             if not exif:
                 return None
 
-            raw_value = exif.get_ifd(IFD.Exif).get(_TAG_FOCAL_LENGTH_35MM)
-            if raw_value is None:
-                raw_value = exif.get(_TAG_FOCAL_LENGTH_35MM)
+            # 0 невозможен для этого тега; or безопасен.
+            raw_value = (
+                exif.get_ifd(IFD.Exif).get(_TAG_FOCAL_LENGTH_35MM)
+                or exif.get(_TAG_FOCAL_LENGTH_35MM)
+            )
             if raw_value is None:
                 return None
 

@@ -71,3 +71,7 @@
   - `evaluate.py` на `test`: `mAP50=0.9849`, `mAP50-95=0.9219`, `precision=0.9323`, `recall=0.9833`.
   - `DETECTOR=yolo` в UI проверен на тестовом фото с EXIF (`camera_height_cm=50`, `height_cm=20`, `px_per_cm=9.24`, 7 детекций, экспорт CSV/JSON, скриншоты в `docs/screenshots/dataset/`).
 - **2026-12-22:** Устаревшие скриншоты `ui-final` удалены; актуальные — в `docs/screenshots/dataset/`.
+- **2026-12-22 (Фиксация GPU-обучения и MAE на `test`):**
+  - Графики обучения и оценки: `backend/runs/detect/runs/train/yolo26n_gpu_v2/results.png`, `backend/runs/detect/runs/eval/test_eval_gpu/confusion_matrix.png`.
+  - Метрики MAE в пикселях (`scripts/measure_mae.py` на `test`, `308` GT): `MAE_width_px = 2.0761`, `MAE_length_px = 2.2438`, `count_matched = 308`, `count_gt = 308`, `count_pred = 342`.
+  - Примечание: MAE в см на текущем `test` не считается (фото без эталона); MAE в см — на собственных фото с эталоном (когда появятся).

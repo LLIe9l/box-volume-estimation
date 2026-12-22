@@ -39,4 +39,4 @@ python scripts/measure_mae.py --weights runs/train/yolo26n_boxes/weights/best.pt
 ## 4. Публикация `best.pt`
 1. Скопируйте лучшие веса в `models/best.pt` (папка `models/` исключена из Git).
 2. Проверьте работу API в реальном режиме: `DETECTOR=yolo uvicorn app.main:app --reload`.
-3. Опубликуйте веса в GitHub Releases под тегом `v0.1.0-model` согласно [docs/RELEASES.md](RELEASES.md).
+3. При необходимости сохраните `models/best.pt` локально (в Git не коммитится).

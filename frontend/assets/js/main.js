@@ -40,25 +40,16 @@ function validateImageFile(file) {
   return null;
 }
 
-function parsePositiveNumber(raw) {
+function parseNumberInRange(raw, { min = 0, max = Infinity, minInclusive = false } = {}) {
   const normalized = raw.trim().replace(',', '.');
   if (!normalized) {
     return null;
   }
   const num = Number(normalized);
-  if (!Number.isFinite(num) || num <= 0) {
+  if (!Number.isFinite(num) || num > max) {
     return null;
   }
-  return num;
-}
-
-function parseConfThreshold(raw) {
-  const normalized = raw.trim().replace(',', '.');
-  if (!normalized) {
-    return null;
-  }
-  const num = Number(normalized);
-  if (!Number.isFinite(num) || num < 0.01 || num > 1.0) {
+  if (minInclusive ? num < min : num <= min) {
     return null;
   }
   return num;
@@ -134,9 +125,9 @@ function init() {
   }
 
   function validateParamsAndToggleSubmit() {
-    const heightVal = parsePositiveNumber(elements.heightInput.value);
-    const cameraHeightVal = parsePositiveNumber(elements.cameraHeightInput.value);
-    const confVal = parseConfThreshold(elements.confInput.value);
+    const heightVal = parseNumberInRange(elements.heightInput.value);
+    const cameraHeightVal = parseNumberInRange(elements.cameraHeightInput.value);
+    const confVal = parseNumberInRange(elements.confInput.value, { min: 0.01, max: 1.0, minInclusive: true });
 
     const heightErr = validateFieldValue(
       elements.heightInput.value,

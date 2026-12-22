@@ -12,25 +12,18 @@ const TABLE_COLUMNS = [
   { key: 'volume_cm3', label: 'Объём (см³)' },
 ];
 
+const isValidNum = (v) => typeof v === 'number' && Number.isFinite(v);
+
 function formatNumber(value, decimals = 2) {
-  if (typeof value !== 'number' || !Number.isFinite(value)) {
-    return '—';
-  }
-  return value.toFixed(decimals);
+  return isValidNum(value) ? value.toFixed(decimals) : '—';
 }
 
 function formatConfidence(confidence) {
-  if (typeof confidence !== 'number' || !Number.isFinite(confidence)) {
-    return '—';
-  }
-  return `${(confidence * 100).toFixed(1)}%`;
+  return isValidNum(confidence) ? `${(confidence * 100).toFixed(1)}%` : '—';
 }
 
 function formatFileSizeMb(bytes) {
-  if (typeof bytes !== 'number' || !Number.isFinite(bytes)) {
-    return '—';
-  }
-  return `${(bytes / (1024 * 1024)).toFixed(2)} МБ`;
+  return isValidNum(bytes) ? `${(bytes / (1024 * 1024)).toFixed(2)} МБ` : '—';
 }
 
 function escapeCsvCell(value) {

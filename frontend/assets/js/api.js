@@ -18,15 +18,14 @@ function extractErrorMessage(payload, status) {
       const messages = detail
         .map((item) => (item && typeof item.msg === 'string' ? item.msg : ''))
         .filter(Boolean);
-      if (messages.length > 0) {
+      if (messages.length) {
         return messages.join('; ');
       }
     }
   }
-  if (status >= 500) {
-    return `Внутренняя ошибка сервера (${status}). Попробуйте позже.`;
-  }
-  return `Ошибка запроса (${status}).`;
+  return status >= 500
+    ? `Внутренняя ошибка сервера (${status}). Попробуйте позже.`
+    : `Ошибка запроса (${status}).`;
 }
 
 export async function predict(formData) {

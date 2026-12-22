@@ -123,3 +123,9 @@
 - **EXIF-авторасчёт масштаба:** добавлен `backend/app/exif.py` (`read_focal_length_35mm` для тега `FocalLengthIn35mmFilm` через Pillow) и `compute_px_per_cm` в `geometry.py`. В `POST /predict` передаётся `camera_height_cm` (ручной `px_per_cm` и `px_per_cm_source` удалены, остался только EXIF-путь; при отсутствии тега сервер возвращает `422`).
 - **Статус данных:** собственный датасет ещё не собран (открытые датасеты без масштаба не используются).
 - **Контракт API:** базовые поля `/predict` и `/health` сохранены.
+
+## Amendments (2026-12-22)
+- **Только EXIF-путь:** ручной `px_per_cm` и `px_per_cm_source` удалены; `camera_height_cm` обязателен, масштаб вычисляется из EXIF `FocalLengthIn35mmFilm` по длинной стороне кадра `max(img_w, img_h)`.
+- **Датасет и GPU-обучение:** 468 изображений (`box_001.jpg`..`box_468.jpg`, 1 класс `box`), сплиты 70/15/15 (`328 / 70 / 70`). Модель `YOLO26n` обучена на `NVIDIA GeForce RTX 3060` (`torch 2.14.1+cu126`, `CUDA 12.6`, `epochs=10`, `batch=8`, `imgsz=640`, `seed=42`).
+- **Метрики:** `val` `mAP50 = 0.982`, `mAP50-95 = 0.933`; `test` `mAP50 = 0.9849`, `mAP50-95 = 0.9219`, `precision = 0.9323`, `recall = 0.9833`; `MAE_width_px = 2.0761`, `MAE_length_px = 2.2438` (`308/308` GT).
+- **Деплой:** Docker-контейнер на VPS Beget (`Ubuntu 24.04`, `http://45.90.32.76/`).

@@ -92,7 +92,7 @@ cd backend
 **Готово:**
 - Документация (`SPEC.md`, `PLAN.md`, `PROGRESS.md`, `AGENTS.md`) и тренировочный пайплайн `scripts/{validate_dataset,train,evaluate,measure_mae}.py`.
 - Модуль расчёта размеров, объёма, масштаба и MAE (`backend/app/geometry.py`) + извлечение EXIF `FocalLengthIn35mmFilm` (`backend/app/exif.py`), 70 быстрых тестов `pytest` + `ruff`.
-- FastAPI-сервер (`/`, `/assets`, `/health`, `/predict`, `/docs`) со стаб- и YOLO-детектором за флагом `DETECTOR=stub|yolo` и поддержкой `camera_height_cm` / `px_per_cm_source`.
+- FastAPI-сервер (`/`, `/assets`, `/health`, `/predict`, `/docs`) со стаб- и YOLO-детектором за флагом `DETECTOR=stub|yolo` (масштаб `px_per_cm` вычисляется из EXIF `FocalLengthIn35mmFilm` и обязательной высоты `camera_height_cm`).
 - Статический адаптивный фронтенд (`frontend/`): mobile-first, дизайн-токены, загрузка, поля высоты/масштаба/высоты камеры, SVG-оверлей bbox, карточки на мобильных / сортируемая таблица на десктопе, экспорт CSV и JSON.
 - Репозиторий на GitHub: `https://github.com/LLIe9l/box-volume-estimation`.
 

@@ -95,4 +95,4 @@
 - **Этап 5 (Клиентская часть) обновлён:** первоначальное решение с React + Vite + TypeScript заменено на статический HTML + CSS + JS (ES-модули) в `frontend/` с раздачей через FastAPI (`/` и `/assets`).
 - **Этап 6 (E2E-проверка):** пройдена проверка в браузере против `DETECTOR=stub` на `http://127.0.0.1:8000/` (брейкпоинты 320/375/768/1280, скриншоты в `docs/screenshots/ui-final/`).
 - **Этап 2 (Обучение):** тренировочный и оценочный пайплайн (`scripts/train.py`, `evaluate.py`, `measure_mae.py`, `data/data.yaml`, `docs/TRAINING.md`) подготовлен.
-- **Этап 3–5 (EXIF-масштаб):** добавлено извлечение `FocalLengthIn35mmFilm` (`backend/app/exif.py`), `compute_px_per_cm` (`geometry.py`), опциональное поле `camera_height_cm` и `px_per_cm_source` в `/predict` и UI, а также шаблон `data/metadata.csv`.
+- **Этап 3–5 (EXIF-масштаб):** добавлено извлечение `FocalLengthIn35mmFilm` (`backend/app/exif.py`), `compute_px_per_cm` (`geometry.py`), обязательное поле `camera_height_cm` в `/predict` и UI (ручной `px_per_cm` и `px_per_cm_source` удалены).

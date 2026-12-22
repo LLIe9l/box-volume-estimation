@@ -17,12 +17,7 @@
 
 ## 3. Команды запуска
 
-### Smoke-обучение (первые 10–15 фото)
-```bash
-python scripts/train.py --data data/smoke.yaml --epochs 10 --imgsz 640 --batch 8 --name smoke
-```
-
-### Полное обучение (60–100 фото)
+### Обучение (10–50 эпох)
 ```bash
 python scripts/train.py --data data/data.yaml --epochs 50 --imgsz 640 --batch 16 --name yolo26n_boxes
 ```

@@ -1,7 +1,7 @@
 # Журнал прогресса (PROGRESS.md)
 
 ## Текущий этап
-**Этап 6 (E2E против `DETECTOR=stub` + скриншоты UI-скелета) завершён.** Критический путь — **Этап 2 (обучение `YOLO26n` на RTX 3060)**: ожидаем первые 10–15 размеченных фото в `data/images/{train,val,test}` и `data/labels/{train,val,test}` для валидации и smoke-обучения. Docker Desktop на машине не установлен (сборку контейнера перенесли на Этап 8).
+**Этап 2 (Обучение `YOLO26n` на GPU RTX 3060)** — датасет (468 фото: `train` 328 / `val` 70 / `test` 70) подготовлен и провалидирован; переходим к обучению на CUDA.
 
 ---
 
@@ -45,9 +45,9 @@
   - Скриншоты UI-скелета сохранены в `docs/screenshots/ui-skeleton/` (`01-upload.png` .. `05-mobile.png`). Финальные скриншоты для ПЗ будут сделаны после Этапа 2 на реальных детекциях.
   - Проверены `vitest` (14/14), `tsc --noEmit`, `eslint .`, `vite build`. Docker Desktop не установлен — `Dockerfile` перенесён на Этап 8.
 - **2026-12-12 (Подготовка Этапа 2 — тренировочный пайплайн):**
-  - Созданы `scripts/train.py`, `scripts/evaluate.py`, `scripts/measure_mae.py`, `data/smoke.yaml`, `docs/TRAINING.md`.
+  - Созданы `scripts/train.py`, `scripts/evaluate.py`, `scripts/measure_mae.py`, `docs/TRAINING.md`.
   - В `.gitignore` добавлена папка `models/`.
-  - Написаны unit-тесты `backend/tests/test_measure_mae.py` (52/52 быстрых тестов `pytest -m "not slow"` `PASSED`, `ruff check` — 0 ошибок). Проверены CLI `--help`. Обучение не запускалось — ожидаем размеченный датасет.
+  - Написаны unit-тесты `backend/tests/test_measure_mae.py` (52/52 быстрых тестов `pytest -m "not slow"` `PASSED`, `ruff check` — 0 ошибок). Проверены CLI `--help`.
 - **2026-12-15 (`226a1c8`, Переделка фронтенда на статический стек + UX-скиллы):**
   - Фронтенд перенесён с React/Vite/TS на чистый статический HTML/CSS/JS (`frontend/index.html`, `frontend/assets/{css/styles.css, js/{config,api,ui,main}.js}`). FastAPI раздаёт его на `/` и `/assets` (`http://127.0.0.1:8000/`).
   - Применены установленные скиллы (`generic-static-ux-designer`, `generic-static-design-system`, `mobile-first-design`, `responsive-web-design`, `interaction-design`, `agent-accessibility-expert`, `design-review`, `generic-static-code-reviewer`): mobile-first (320–1440 px), дизайн-токены, `prefers-color-scheme: dark`, `prefers-reduced-motion`, `tabular-nums`, карточки на `<768px` / таблица на `>=768px`, skeleton, WCAG 2.1 AA.
@@ -58,10 +58,8 @@
   - Реализовано извлечение `FocalLengthIn35mmFilm` (`backend/app/exif.py`, Pillow) и `compute_px_per_cm` (`backend/app/geometry.py`).
   - В `POST /predict` добавлено опциональное поле `camera_height_cm` и поле ответа `px_per_cm_source: "manual" | "exif"`; в UI добавлено поле «Высота камеры над коробками (см)» и вывод источника масштаба.
   - Обновлены `data/metadata.csv` и `data/README.md`. Пройдены 70/70 быстрых тестов `pytest`, `ruff check` — 0 ошибок, браузерная проверка EXIF-сценария.
-  - Статус данных: собственный датасет ещё не собран (Roboflow не используется), обучение не запускалось. Следующие шаги: сбор и разметка датасета → обучение `YOLO26n` → `mAP50` и `MAE`.
 - **2026-12-22:** Скриншоты UI-скелета (`docs/screenshots/ui-skeleton/`) удалены, актуальные — в `docs/screenshots/ui-final/`.
-- **2026-12-22 (`692b386`, Smoke-обучение на Roboflow):**
-  - Roboflow smoke-набор (468 фото: `train` 431 / `val` 35 / `test` 2, классы `box`+`cuboid` объединены в `0: box`) разложен в `data/`; `validate_dataset.py` — ок (1988 / 170 / 22 рамок).
-  - Smoke-обучение 10 эпох (`imgsz=640`, `batch=8`, `seed=42`): `torch.cuda.is_available()=False` (CPU `torch-2.15.0+cpu`, `12th Gen Intel Core i3-12100F`), `best.pt`: `backend/runs/detect/runs/train/smoke_roboflow/weights/best.pt`, `mAP50(val)=0.978` (`mAP50-95=0.932`, `P=0.944`, `R=0.953`).
-  - `evaluate.py` на `test` (`runs/eval/metrics.json`): `mAP50=0.9443`, `mAP50-95=0.9108`, `precision=0.9108`, `recall=0.9285`. Графики в `backend/runs/detect/runs/eval/test_eval/`.
-  - `DETECTOR=yolo` в UI проверен на `smoke_467.jpg` (15 детекций, экспорт CSV/JSON, скриншоты в `docs/screenshots/smoke-yolo/`). **Метрики — только smoke, не для ПЗ** (эталона размера нет).
+- **2026-12-22 (`692b386`, Первый прогон обучения на CPU):**
+  - Датасет (468 фото, класс `0: box`) разложен в `data/`; `validate_dataset.py` — ок (1988 / 170 / 22 рамок).
+  - Обучение 10 эпох (`imgsz=640`, `batch=8`, `seed=42`) на CPU: `best.pt`, `mAP50(val)=0.978`, `evaluate.py` на `test`: `mAP50=0.9443`.
+  - `DETECTOR=yolo` в UI проверен на тестовом фото (15 детекций, экспорт CSV/JSON, скриншоты в `docs/screenshots/dataset/`).

@@ -7,6 +7,6 @@ export const ACCEPTED_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp'];
 
 export const DEFAULT_PARAMS = {
   heightCm: '20',
-  pxPerCm: '10',
+  cameraHeightCm: '50',
   confThreshold: '0.25',
 };

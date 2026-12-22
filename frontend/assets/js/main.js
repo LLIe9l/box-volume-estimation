@@ -93,8 +93,6 @@ function init() {
     heightError: document.getElementById('height-error'),
     cameraHeightInput: document.getElementById('camera-height-cm'),
     cameraHeightError: document.getElementById('camera-height-error'),
-    pxInput: document.getElementById('px-per-cm'),
-    pxError: document.getElementById('px-error'),
     confInput: document.getElementById('conf-threshold'),
     confError: document.getElementById('conf-error'),
     submitBtn: document.getElementById('submit-btn'),
@@ -116,7 +114,7 @@ function init() {
   };
 
   elements.heightInput.value = DEFAULT_PARAMS.heightCm;
-  elements.pxInput.value = DEFAULT_PARAMS.pxPerCm;
+  elements.cameraHeightInput.value = DEFAULT_PARAMS.cameraHeightCm;
   elements.confInput.value = DEFAULT_PARAMS.confThreshold;
 
   const state = {
@@ -137,10 +135,7 @@ function init() {
 
   function validateParamsAndToggleSubmit() {
     const heightVal = parsePositiveNumber(elements.heightInput.value);
-    const cameraHeightRaw = elements.cameraHeightInput.value.trim();
-    const cameraHeightVal = cameraHeightRaw ? parsePositiveNumber(cameraHeightRaw) : null;
-    const pxRaw = elements.pxInput.value.trim();
-    const pxVal = pxRaw ? parsePositiveNumber(pxRaw) : null;
+    const cameraHeightVal = parsePositiveNumber(elements.cameraHeightInput.value);
     const confVal = parseConfThreshold(elements.confInput.value);
 
     const heightErr = validateFieldValue(
@@ -150,16 +145,10 @@ function init() {
       'Высота должна быть больше 0.',
     );
     const cameraHeightErr = validateFieldValue(
-      cameraHeightRaw,
+      elements.cameraHeightInput.value,
       cameraHeightVal,
-      '',
+      'Укажите высоту камеры.',
       'Высота камеры должна быть больше 0.',
-    );
-    const pxErr = validateFieldValue(
-      pxRaw,
-      pxVal,
-      cameraHeightRaw ? '' : 'Укажите масштаб или высоту камеры.',
-      'Масштаб должен быть больше 0.',
     );
     const confErr = validateFieldValue(
       elements.confInput.value,
@@ -170,29 +159,23 @@ function init() {
 
     setFieldError(elements.heightInput, elements.heightError, heightErr);
     setFieldError(elements.cameraHeightInput, elements.cameraHeightError, cameraHeightErr);
-    setFieldError(elements.pxInput, elements.pxError, pxErr);
     setFieldError(elements.confInput, elements.confError, confErr);
-
-    const hasValidScale =
-      (cameraHeightVal !== null && (!pxRaw || pxVal !== null)) ||
-      (!cameraHeightRaw && pxVal !== null);
 
     const isValid =
       !state.isLoading &&
       state.selectedFile !== null &&
       heightVal !== null &&
-      hasValidScale &&
+      cameraHeightVal !== null &&
       confVal !== null;
 
     elements.submitBtn.disabled = !isValid;
-    return { isValid, heightVal, cameraHeightVal, pxVal, confVal };
+    return { isValid, heightVal, cameraHeightVal, confVal };
   }
 
   function setFormDisabled(disabled) {
     elements.form.setAttribute('aria-busy', String(disabled));
     elements.heightInput.disabled = disabled;
     elements.cameraHeightInput.disabled = disabled;
-    elements.pxInput.disabled = disabled;
     elements.confInput.disabled = disabled;
     elements.fileInput.disabled = disabled;
     elements.dropzone.classList.toggle('is-disabled', disabled);
@@ -286,7 +269,6 @@ function init() {
   for (const input of [
     elements.heightInput,
     elements.cameraHeightInput,
-    elements.pxInput,
     elements.confInput,
   ]) {
     input.addEventListener('input', validateParamsAndToggleSubmit);
@@ -294,8 +276,7 @@ function init() {
 
   elements.form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const { isValid, heightVal, cameraHeightVal, pxVal, confVal } =
-      validateParamsAndToggleSubmit();
+    const { isValid, heightVal, cameraHeightVal, confVal } = validateParamsAndToggleSubmit();
     if (!isValid || !state.selectedFile) {
       return;
     }
@@ -311,11 +292,7 @@ function init() {
     const formData = new FormData();
     formData.append('file', state.selectedFile);
     formData.append('height_cm', String(heightVal));
-    if (cameraHeightVal !== null) {
-      formData.append('camera_height_cm', String(cameraHeightVal));
-    } else if (pxVal !== null) {
-      formData.append('px_per_cm', String(pxVal));
-    }
+    formData.append('camera_height_cm', String(cameraHeightVal));
     formData.append('conf_threshold', String(confVal));
 
     try {

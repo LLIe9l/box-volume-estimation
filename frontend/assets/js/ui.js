@@ -425,12 +425,10 @@ export function renderResults(elements, state, handlers) {
   void elements.resultsCard.offsetWidth;
   elements.resultsCard.classList.add('fade-in');
 
-  const scaleSource =
-    result.px_per_cm_source === 'exif' ? 'из EXIF' : 'введён вручную';
   elements.resultsTitle.textContent = `3. Результаты (${result.count})`;
   elements.resultsMeta.textContent = `Кадр: ${result.image_width}×${result.image_height} px · Высота: ${formatNumber(
     result.height_cm,
-  )} см · Масштаб: ${formatNumber(result.px_per_cm)} px/см (${scaleSource})`;
+  )} см · Масштаб: ${formatNumber(result.px_per_cm)} px/см`;
 
   if (result.count === 0) {
     elements.exportActions.hidden = true;

@@ -70,3 +70,4 @@
   - Обучение на GPU (`epochs=10`, `batch=8`, `device=0`, `workers=0`): `backend/runs/detect/runs/train/yolo26n_gpu_v2/weights/best.pt`, `mAP50(val)=0.982`, `mAP50-95(val)=0.933`.
   - `evaluate.py` на `test`: `mAP50=0.9849`, `mAP50-95=0.9219`, `precision=0.9323`, `recall=0.9833`.
   - `DETECTOR=yolo` в UI проверен на тестовом фото с EXIF (`camera_height_cm=50`, `height_cm=20`, `px_per_cm=9.24`, 7 детекций, экспорт CSV/JSON, скриншоты в `docs/screenshots/dataset/`).
+- **2026-12-22:** Устаревшие скриншоты `ui-final` удалены; актуальные — в `docs/screenshots/dataset/`.

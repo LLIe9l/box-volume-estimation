@@ -81,7 +81,8 @@ cd backend
 
 ## Данные и веса модели
 
-- Собственный датасет ещё не собран (открытые датасеты без известного масштаба не используются). Правила съёмки, замера `camera_height_cm`, разметки и шаблон `metadata.csv` описаны в [data/README.md](data/README.md).
+- В `data/` разложен **smoke-набор** (468 фото из Roboflow) для проверки пайплайна обучения и инференса — см. [docs/SMOKE_DATASET.md](docs/SMOKE_DATASET.md). Собственный датасет с эталоном для итоговых метрик ПЗ находится в работе.
+- Правила съёмки, замера `camera_height_cm`, разметки и шаблон `metadata.csv` описаны в [data/README.md](data/README.md).
 - Изображения и разметка (`data/images/`, `data/labels/`) не хранятся в Git (исключены в `.gitignore`).
 - Обученные веса `models/best.pt` будут опубликованы отдельно в GitHub Releases (тег `v0.1.0-model`). Подробная инструкция — в [docs/RELEASES.md](docs/RELEASES.md).
 

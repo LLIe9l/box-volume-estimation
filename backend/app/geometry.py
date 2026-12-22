@@ -143,22 +143,18 @@ def calculate_iou(box_a: BBoxXYXY, box_b: BBoxXYXY) -> float:
     return inter_area / union_area
 
 
-def calculate_detections_mae(
+def match_predictions_to_ground_truth(
     pred_boxes: list[BBoxXYXY],
     gt_boxes: list[BBoxXYXY],
     iou_threshold: float = 0.5,
-) -> MAEReport:
-    """Сопоставляет предсказания с эталонной разметкой по IoU и считает MAE ширины и длины (px).
-
-    Использует жадное сопоставление пар (pred, gt) по убыванию IoU, чтобы один эталонный
-    объект не сопоставлялся с несколькими предсказаниями.
-    """
+) -> list[tuple[int, int, float]]:
+    """Жадно сопоставляет рамки pred и gt по убыванию IoU; возвращает (p_idx, g_idx, iou)."""
     _ensure_finite(iou_threshold, "iou_threshold")
     if not (0.0 < iou_threshold <= 1.0):
         raise ValueError("Параметр iou_threshold должен находиться в диапазоне (0.0, 1.0].")
 
     if not pred_boxes or not gt_boxes:
-        return MAEReport(matched_count=0, mae_width_px=None, mae_length_px=None)
+        return []
 
     candidates: list[tuple[float, int, int]] = []
     for p_idx, pred in enumerate(pred_boxes):
@@ -171,23 +167,35 @@ def calculate_detections_mae(
 
     used_pred: set[int] = set()
     used_gt: set[int] = set()
-    width_errors: list[float] = []
-    length_errors: list[float] = []
+    matches: list[tuple[int, int, float]] = []
 
-    for _, p_idx, g_idx in candidates:
+    for iou, p_idx, g_idx in candidates:
         if p_idx in used_pred or g_idx in used_gt:
             continue
         used_pred.add(p_idx)
         used_gt.add(g_idx)
+        matches.append((p_idx, g_idx, iou))
 
+    return matches
+
+
+def calculate_detections_mae(
+    pred_boxes: list[BBoxXYXY],
+    gt_boxes: list[BBoxXYXY],
+    iou_threshold: float = 0.5,
+) -> MAEReport:
+    """Сопоставляет предсказания с эталонной разметкой по IoU и считает MAE ширины и длины (px)."""
+    matches = match_predictions_to_ground_truth(pred_boxes, gt_boxes, iou_threshold)
+    if not matches:
+        return MAEReport(matched_count=0, mae_width_px=None, mae_length_px=None)
+
+    width_errors: list[float] = []
+    length_errors: list[float] = []
+    for p_idx, g_idx, _ in matches:
         px1, py1, px2, py2 = pred_boxes[p_idx]
         gx1, gy1, gx2, gy2 = gt_boxes[g_idx]
-
         width_errors.append(abs((px2 - px1) - (gx2 - gx1)))
         length_errors.append(abs((py2 - py1) - (gy2 - gy1)))
-
-    if not width_errors:
-        return MAEReport(matched_count=0, mae_width_px=None, mae_length_px=None)
 
     matched = len(width_errors)
     total_w = sum(width_errors)

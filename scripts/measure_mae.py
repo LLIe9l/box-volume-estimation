@@ -18,7 +18,7 @@ if str(_BACKEND_DIR) not in sys.path:
 from app.geometry import (  # noqa: E402
     BBoxXYXY,
     calculate_box_measurement,
-    calculate_iou,
+    match_predictions_to_ground_truth,
     yolo_norm_to_xyxy,
 )
 
@@ -80,28 +80,10 @@ def evaluate_image_boxes(
     iou_threshold: float = 0.5,
 ) -> list[MatchedPairRow]:
     """Сопоставляет рамки GT и предсказания по IoU >= iou_threshold и считает ошибки."""
-    if not gt_boxes or not pred_boxes:
-        return []
-
-    candidates: list[tuple[float, int, int]] = []
-    for g_idx, gt in enumerate(gt_boxes):
-        for p_idx, pred in enumerate(pred_boxes):
-            iou = calculate_iou(gt, pred)
-            if iou >= iou_threshold:
-                candidates.append((iou, g_idx, p_idx))
-
-    candidates.sort(key=lambda item: item[0], reverse=True)
-
-    used_gt: set[int] = set()
-    used_pred: set[int] = set()
+    matches = match_predictions_to_ground_truth(pred_boxes, gt_boxes, iou_threshold)
     rows: list[MatchedPairRow] = []
 
-    for iou, g_idx, p_idx in candidates:
-        if g_idx in used_gt or p_idx in used_pred:
-            continue
-        used_gt.add(g_idx)
-        used_pred.add(p_idx)
-
+    for p_idx, g_idx, iou in matches:
         gt_m = calculate_box_measurement(gt_boxes[g_idx], px_per_cm=px_per_cm, height_cm=height_cm)
         pred_m = calculate_box_measurement(
             pred_boxes[p_idx], px_per_cm=px_per_cm, height_cm=height_cm

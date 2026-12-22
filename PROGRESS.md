@@ -75,3 +75,6 @@
   - Графики обучения и оценки: `backend/runs/detect/runs/train/yolo26n_gpu_v2/results.png`, `backend/runs/detect/runs/eval/test_eval_gpu/confusion_matrix.png`.
   - Метрики MAE в пикселях (`scripts/measure_mae.py` на `test`, `308` GT): `MAE_width_px = 2.0761`, `MAE_length_px = 2.2438`, `count_matched = 308`, `count_gt = 308`, `count_pred = 342`.
   - Примечание: MAE в см на текущем `test` не считается (фото без эталона); MAE в см — на собственных фото с эталоном (когда появятся).
+- **2026-12-22 (Проверка инференса на реальных фото из `test`):**
+  - У 70 фото в `data/images/test/` отсутствует EXIF-тег `FocalLengthIn35mmFilm`, поэтому для проверки в UI использованы временные копии `box_027.jpg` и `box_032.jpg` с добавленным EXIF `FocalLengthIn35mmFilm=26` (`camera_height_cm=50`, `height_cm=20`, `px_per_cm=9.24`).
+  - Инференс с GPU-весами `yolo26n_gpu_v2` проверен на `box_027.jpg` (`count = 5`, суммарный объём `27246.02 см³`) и `box_032.jpg` (`count = 4`, суммарный объём `20936.56 см³`): bbox, таблица, синхронная подсветка и экспорт CSV/JSON работают, консоль без ошибок. Скриншоты обновлены в `docs/screenshots/dataset/`.

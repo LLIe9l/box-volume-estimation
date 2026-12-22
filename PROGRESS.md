@@ -63,3 +63,10 @@
   - Датасет (468 фото, класс `0: box`) разложен в `data/`; `validate_dataset.py` — ок (1988 / 170 / 22 рамок).
   - Обучение 10 эпох (`imgsz=640`, `batch=8`, `seed=42`) на CPU: `best.pt`, `mAP50(val)=0.978`, `evaluate.py` на `test`: `mAP50=0.9443`.
   - `DETECTOR=yolo` в UI проверен на тестовом фото (15 детекций, экспорт CSV/JSON, скриншоты в `docs/screenshots/dataset/`).
+- **2026-12-22 (GPU, EXIF-only, перебалансировка 70/15/15, переобучение):**
+  - GPU: `torch 2.14.1+cu126`, `CUDA 12.6`, `NVIDIA GeForce RTX 3060`.
+  - Оставлен только EXIF-расчёт масштаба (`camera_height_cm` + `FocalLengthIn35mmFilm`), убран ручной `px_per_cm`.
+  - Сплиты перебалансированы 70/15/15 (`train` 328 / `val` 70 / `test` 70, `validate_dataset.py` — 0 ошибок).
+  - Обучение на GPU (`epochs=10`, `batch=8`, `device=0`, `workers=0`): `backend/runs/detect/runs/train/yolo26n_gpu_v2/weights/best.pt`, `mAP50(val)=0.982`, `mAP50-95(val)=0.933`.
+  - `evaluate.py` на `test`: `mAP50=0.9849`, `mAP50-95=0.9219`, `precision=0.9323`, `recall=0.9833`.
+  - `DETECTOR=yolo` в UI проверен на тестовом фото с EXIF (`camera_height_cm=50`, `height_cm=20`, `px_per_cm=9.24`, 7 детекций, экспорт CSV/JSON, скриншоты в `docs/screenshots/dataset/`).

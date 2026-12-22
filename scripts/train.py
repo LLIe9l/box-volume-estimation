@@ -51,6 +51,12 @@ def parse_args() -> argparse.Namespace:
         default="exp",
         help="Имя эксперимента (по умолчанию: exp)",
     )
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=0,
+        help="Количество воркеров DataLoader (по умолчанию: 0 для стабильности на Windows)",
+    )
     return parser.parse_args()
 
 
@@ -79,6 +85,7 @@ def main() -> int:
         patience=args.patience,
         seed=args.seed,
         device=device,
+        workers=args.workers,
         project=args.project,
         name=args.name,
     )

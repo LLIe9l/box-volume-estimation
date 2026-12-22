@@ -78,3 +78,5 @@
 - **2026-12-22 (Проверка инференса на реальных фото из `test`):**
   - У 70 фото в `data/images/test/` отсутствует EXIF-тег `FocalLengthIn35mmFilm`, поэтому для проверки в UI использованы временные копии `box_027.jpg` и `box_032.jpg` с добавленным EXIF `FocalLengthIn35mmFilm=26` (`camera_height_cm=50`, `height_cm=20`, `px_per_cm=9.24`).
   - Инференс с GPU-весами `yolo26n_gpu_v2` проверен на `box_027.jpg` (`count = 5`, суммарный объём `27246.02 см³`) и `box_032.jpg` (`count = 4`, суммарный объём `20936.56 см³`): bbox, таблица, синхронная подсветка и экспорт CSV/JSON работают, консоль без ошибок. Скриншоты обновлены в `docs/screenshots/dataset/`.
+
+- **2026-12-22 (Деплой на VPS Beget):** Приложение развёрнуто в Docker-контейнере (`Dockerfile`, CPU `torch` + `best.pt`) на VPS Beget (`Ubuntu 24.04`, `http://45.90.32.76/`, Swagger: `http://45.90.32.76/docs`).

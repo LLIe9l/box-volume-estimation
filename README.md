@@ -95,6 +95,7 @@ cd backend
 - FastAPI-сервер (`/`, `/assets`, `/health`, `/predict`, `/docs`) со стаб- и YOLO-детектором за флагом `DETECTOR=stub|yolo` (масштаб `px_per_cm` вычисляется из EXIF `FocalLengthIn35mmFilm` и обязательной высоты `camera_height_cm`).
 - Статический адаптивный фронтенд (`frontend/`): mobile-first, дизайн-токены, загрузка, поля высоты/масштаба/высоты камеры, SVG-оверлей bbox, карточки на мобильных / сортируемая таблица на десктопе, экспорт CSV и JSON.
 - Репозиторий на GitHub: `https://github.com/LLIe9l/box-volume-estimation`.
+- Развёрнутый сервис (VPS Beget, Docker): `http://45.90.32.76/` (`http://45.90.32.76/docs`).
 
 **В работе:**
 - Сбор и ручная разметка собственного датасета (60–100 снимков сверху).

@@ -60,3 +60,8 @@
   - Обновлены `data/metadata.csv` и `data/README.md`. Пройдены 70/70 быстрых тестов `pytest`, `ruff check` — 0 ошибок, браузерная проверка EXIF-сценария.
   - Статус данных: собственный датасет ещё не собран (Roboflow не используется), обучение не запускалось. Следующие шаги: сбор и разметка датасета → обучение `YOLO26n` → `mAP50` и `MAE`.
 - **2026-12-22:** Скриншоты UI-скелета (`docs/screenshots/ui-skeleton/`) удалены, актуальные — в `docs/screenshots/ui-final/`.
+- **2026-12-22 (`692b386`, Smoke-обучение на Roboflow):**
+  - Roboflow smoke-набор (468 фото: `train` 431 / `val` 35 / `test` 2, классы `box`+`cuboid` объединены в `0: box`) разложен в `data/`; `validate_dataset.py` — ок (1988 / 170 / 22 рамок).
+  - Smoke-обучение 10 эпох (`imgsz=640`, `batch=8`, `seed=42`): `torch.cuda.is_available()=False` (CPU `torch-2.15.0+cpu`, `12th Gen Intel Core i3-12100F`), `best.pt`: `backend/runs/detect/runs/train/smoke_roboflow/weights/best.pt`, `mAP50(val)=0.978` (`mAP50-95=0.932`, `P=0.944`, `R=0.953`).
+  - `evaluate.py` на `test` (`runs/eval/metrics.json`): `mAP50=0.9443`, `mAP50-95=0.9108`, `precision=0.9108`, `recall=0.9285`. Графики в `backend/runs/detect/runs/eval/test_eval/`.
+  - `DETECTOR=yolo` в UI проверен на `smoke_467.jpg` (15 детекций, экспорт CSV/JSON, скриншоты в `docs/screenshots/smoke-yolo/`). **Метрики — только smoke, не для ПЗ** (эталона размера нет).

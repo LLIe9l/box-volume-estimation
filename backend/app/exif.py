@@ -34,6 +34,4 @@ def read_focal_length_35mm(image_bytes: bytes) -> float | None:
     except Exception:  # noqa: BLE001
         return None
 
-    if not math.isfinite(focal) or focal <= 0.0:
-        return None
-    return focal
+    return focal if math.isfinite(focal) and focal > 0.0 else None

@@ -74,15 +74,15 @@ def main() -> int:
     save_dir = Path(getattr(metrics, "save_dir", Path(args.project) / args.name))
     box_metrics = metrics.box
 
-    artifacts: dict[str, str | None] = {}
-    for key, filename in (
-        ("confusion_matrix", "confusion_matrix.png"),
-        ("confusion_matrix_normalized", "confusion_matrix_normalized.png"),
-        ("pr_curve", "BoxPR_curve.png"),
-        ("f1_curve", "BoxF1_curve.png"),
-    ):
-        candidate = save_dir / filename
-        artifacts[key] = str(candidate) if candidate.is_file() else None
+    artifacts: dict[str, str | None] = {
+        key: str(save_dir / filename) if (save_dir / filename).is_file() else None
+        for key, filename in (
+            ("confusion_matrix", "confusion_matrix.png"),
+            ("confusion_matrix_normalized", "confusion_matrix_normalized.png"),
+            ("pr_curve", "BoxPR_curve.png"),
+            ("f1_curve", "BoxF1_curve.png"),
+        )
+    }
 
     payload = {
         "weights": str(args.weights),

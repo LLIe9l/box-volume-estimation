@@ -32,9 +32,7 @@ def resolve_model_candidates(custom_path: str | None = None) -> list[str]:
     if _DEFAULT_BEST_PATH.is_file():
         candidates.append(str(_DEFAULT_BEST_PATH))
 
-    for candidate in _DEFAULT_WEIGHTS_CANDIDATES:
-        if candidate not in candidates:
-            candidates.append(candidate)
+    candidates.extend(c for c in _DEFAULT_WEIGHTS_CANDIDATES if c not in candidates)
 
     return candidates
 

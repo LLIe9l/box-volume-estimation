@@ -128,8 +128,7 @@ def create_app() -> FastAPI:
 
         try:
             with Image.open(io.BytesIO(raw_bytes)) as img:
-                transposed = ImageOps.exif_transpose(img)
-                image = transposed.convert("RGB")
+                image = ImageOps.exif_transpose(img).convert("RGB")
         except (
             UnidentifiedImageError,
             Image.DecompressionBombError,

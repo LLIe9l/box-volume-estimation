@@ -20,10 +20,9 @@ data/
 2. Разные коробки (размер, цвет, текстура картона), разное освещение и фон.
 3. На снимках должен присутствовать тег `FocalLengthIn35mmFilm` в EXIF для автоматического расчёта масштаба по `camera_height_cm`.
 
-## Измерение `camera_height_cm` и проверка EXIF (`metadata.csv`)
+## Измерение `camera_height_cm` и проверка EXIF
 - **Высота камеры (`camera_height_cm`):** измеряйте рулеткой расстояние от объектива до плоскости коробок (при съёмке со штатива достаточно измерить один раз на серию).
 - **Проверка `FocalLengthIn35mmFilm`:** убедитесь, что в EXIF фото есть тег `FocalLengthIn35mmFilm` (например, через `exiftool photo.jpg | findstr 35mm` или в свойствах файла / просмотрщике метаданных).
-- Записывайте параметры съёмки в шаблон [metadata.csv](metadata.csv) (`image,box_id,height_cm,px_per_cm,camera_height_cm,f_35mm,notes`).
 
 ## Правила разметки (1 класс: `box`)
 - Инструмент: CVAT или LabelImg (экспорт в формат **YOLO**).

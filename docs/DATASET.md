@@ -7,4 +7,3 @@
   - `val`: 70 изображений (`data/images/val/`, `data/labels/val/`)
   - `test`: 70 изображений (`data/images/test/`, `data/labels/test/`)
 - **Формат:** JPEG-изображения `box_001.jpg`..`box_468.jpg` и парные `.txt`-файлы с нормализованными координатами `<class_id> <x_center> <y_center> <width> <height>`.
-- **Метаданные:** таблица [data/metadata.csv](../data/metadata.csv).

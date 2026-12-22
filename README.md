@@ -42,7 +42,7 @@ kyrsovaya/
 │   ├── index.html
 │   └── assets/{css/styles.css, js/{config,api,ui,main}.js}
 ├── scripts/           train.py, evaluate.py, measure_mae.py, validate_dataset.py
-├── data/              data.yaml, README.md, metadata.csv (изображения/метки — в .gitignore)
+├── data/              data.yaml, README.md (изображения/метки — в .gitignore)
 ├── docs/              TRAINING.md, DATASET.md, screenshots/dataset/
 ├── README.md, SPEC.md, PLAN.md, PROGRESS.md, AGENTS.md
 ├── .gitignore
@@ -83,7 +83,7 @@ cd backend
 ## Данные и веса модели
 
 - В `data/` находится датасет из **468 изображений** коробок сверху (1 класс `box`, сплиты 70/15/15: `train` 328 / `val` 70 / `test` 70) — подробнее в [docs/DATASET.md](docs/DATASET.md).
-- Правила съёмки, замера `camera_height_cm`, разметки и шаблон `metadata.csv` описаны в [data/README.md](data/README.md).
+- Правила съёмки, замера `camera_height_cm` и разметки описаны в [data/README.md](data/README.md).
 - Изображения и разметка (`data/images/`, `data/labels/`) не хранятся в Git (исключены в `.gitignore`).
 - Обученные веса `models/best.pt` не хранятся в дереве Git (исключены в `.gitignore`).
 

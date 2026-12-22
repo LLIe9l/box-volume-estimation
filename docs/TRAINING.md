@@ -5,7 +5,9 @@
 - **Разрешение входа (`imgsz=640`):** оптимальный баланс скорости обучения/инференса и точности локализации границ коробок. На GPU NVIDIA GeForce RTX 3060 (12 ГБ VRAM) при необходимости допускается увеличение до `imgsz=1024` с `batch=8`.
 - **Размер батча (`batch=16`):** уверенно помещается в 12 ГБ VRAM при `imgsz=640`.
 - **Количество эпох и ранняя остановка (`epochs=50`, `patience=15`, `seed=42`):** предотвращает переобучение на компактном датасете (60–100 снимков) и обеспечивает воспроизводимость.
-- **Критерий выбора лучших весов:** `best.pt` выбирается автоматически библиотекой Ultralytics по лучшей метрике на валидационной выборке `val` (`mAP50` / fitness).
+- **Требование к окружению:** `torch` с поддержкой CUDA (`cu126`), иначе обучение автоматически переключится на CPU.
+- **Фактические параметры GPU-обучения:** `epochs=10`, `batch=8`, `device=0`, `imgsz=640`, `seed=42`, `workers=0`.
+- **Путь к обученным весам:** `backend/runs/detect/runs/train/yolo26n_gpu_v2/weights/best.pt` (метрики `val` и `test` зафиксированы в [PROGRESS.md](../PROGRESS.md)).
 
 ## 2. Чек-лист перед запуском обучения
 1. Снимки и `.txt`-метки разложены по `data/images/{train,val,test}` и `data/labels/{train,val,test}`.
@@ -17,9 +19,9 @@
 
 ## 3. Команды запуска
 
-### Обучение (10–50 эпох)
+### Обучение на GPU
 ```bash
-python scripts/train.py --data data/data.yaml --epochs 50 --imgsz 640 --batch 16 --name yolo26n_boxes
+python scripts/train.py --data data/data.yaml --epochs 10 --imgsz 640 --batch 8 --device 0 --workers 0 --name yolo26n_gpu_v2
 ```
 Результаты обучения (`args.yaml`, `results.csv`, `weights/best.pt`) сохраняются в `runs/train/<name>/`.
 

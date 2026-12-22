@@ -1,469 +1,469 @@
 image,box_id,height_cm,px_per_cm,camera_height_cm,f_35mm,notes
-train/smoke_001.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_002.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_003.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_004.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_005.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_006.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_007.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_008.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_009.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_010.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_011.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_012.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_013.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_014.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_015.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_016.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_017.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_018.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_019.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_020.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_021.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_022.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_023.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_024.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_025.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_026.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_027.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_028.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_029.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_030.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_031.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_032.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_033.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_034.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_035.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_036.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_037.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_038.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_039.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_040.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_041.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_042.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_043.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_044.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_045.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_046.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_047.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_048.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_049.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_050.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_051.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_052.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_053.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_054.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_055.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_056.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_057.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_058.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_059.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_060.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_061.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_062.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_063.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_064.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_065.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_066.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_067.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_068.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_069.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_070.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_071.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_072.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_073.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_074.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_075.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_076.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_077.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_078.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_079.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_080.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_081.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_082.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_083.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_084.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_085.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_086.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_087.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_088.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_089.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_090.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_091.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_092.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_093.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_094.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_095.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_096.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_097.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_098.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_099.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_100.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_101.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_102.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_103.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_104.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_105.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_106.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_107.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_108.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_109.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_110.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_111.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_112.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_113.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_114.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_115.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_116.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_117.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_118.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_119.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_120.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_121.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_122.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_123.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_124.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_125.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_126.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_127.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_128.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_129.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_130.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_131.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_132.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_133.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_134.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_135.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_136.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_137.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_138.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_139.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_140.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_141.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_142.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_143.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_144.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_145.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_146.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_147.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_148.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_149.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_150.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_151.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_152.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_153.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_154.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_155.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_156.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_157.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_158.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_159.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_160.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_161.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_162.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_163.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_164.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_165.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_166.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_167.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_168.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_169.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_170.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_171.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_172.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_173.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_174.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_175.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_176.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_177.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_178.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_179.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_180.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_181.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_182.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_183.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_184.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_185.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_186.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_187.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_188.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_189.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_190.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_191.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_192.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_193.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_194.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_195.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_196.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_197.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_198.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_199.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_200.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_201.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_202.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_203.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_204.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_205.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_206.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_207.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_208.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_209.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_210.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_211.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_212.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_213.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_214.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_215.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_216.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_217.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_218.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_219.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_220.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_221.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_222.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_223.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_224.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_225.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_226.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_227.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_228.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_229.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_230.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_231.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_232.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_233.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_234.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_235.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_236.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_237.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_238.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_239.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_240.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_241.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_242.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_243.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_244.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_245.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_246.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_247.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_248.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_249.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_250.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_251.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_252.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_253.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_254.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_255.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_256.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_257.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_258.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_259.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_260.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_261.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_262.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_263.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_264.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_265.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_266.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_267.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_268.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_269.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_270.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_271.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_272.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_273.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_274.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_275.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_276.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_277.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_278.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_279.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_280.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_281.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_282.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_283.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_284.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_285.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_286.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_287.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_288.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_289.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_290.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_291.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_292.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_293.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_294.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_295.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_296.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_297.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_298.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_299.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_300.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_301.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_302.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_303.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_304.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_305.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_306.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_307.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_308.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_309.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_310.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_311.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_312.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_313.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_314.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_315.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_316.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_317.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_318.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_319.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_320.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_321.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_322.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_323.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_324.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_325.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_326.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_327.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_328.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_329.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_330.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_331.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_332.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_333.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_334.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_335.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_336.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_337.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_338.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_339.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_340.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_341.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_342.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_343.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_344.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_345.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_346.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_347.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_348.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_349.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_350.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_351.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_352.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_353.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_354.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_355.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_356.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_357.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_358.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_359.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_360.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_361.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_362.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_363.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_364.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_365.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_366.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_367.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_368.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_369.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_370.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_371.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_372.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_373.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_374.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_375.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_376.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_377.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_378.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_379.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_380.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_381.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_382.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_383.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_384.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_385.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_386.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_387.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_388.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_389.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_390.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_391.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_392.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_393.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_394.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_395.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_396.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_397.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_398.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_399.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_400.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_401.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_402.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_403.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_404.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_405.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_406.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_407.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_408.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_409.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_410.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_411.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_412.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_413.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_414.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_415.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_416.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_417.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_418.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_419.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_420.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_421.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_422.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_423.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_424.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_425.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_426.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_427.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_428.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_429.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_430.jpg,,,,,,"roboflow smoke, no scale reference"
-train/smoke_431.jpg,,,,,,"roboflow smoke, no scale reference"
-val/smoke_432.jpg,,,,,,"roboflow smoke, no scale reference"
-val/smoke_433.jpg,,,,,,"roboflow smoke, no scale reference"
-val/smoke_434.jpg,,,,,,"roboflow smoke, no scale reference"
-val/smoke_435.jpg,,,,,,"roboflow smoke, no scale reference"
-val/smoke_436.jpg,,,,,,"roboflow smoke, no scale reference"
-val/smoke_437.jpg,,,,,,"roboflow smoke, no scale reference"
-val/smoke_438.jpg,,,,,,"roboflow smoke, no scale reference"
-val/smoke_439.jpg,,,,,,"roboflow smoke, no scale reference"
-val/smoke_440.jpg,,,,,,"roboflow smoke, no scale reference"
-val/smoke_441.jpg,,,,,,"roboflow smoke, no scale reference"
-val/smoke_442.jpg,,,,,,"roboflow smoke, no scale reference"
-val/smoke_443.jpg,,,,,,"roboflow smoke, no scale reference"
-val/smoke_444.jpg,,,,,,"roboflow smoke, no scale reference"
-val/smoke_445.jpg,,,,,,"roboflow smoke, no scale reference"
-val/smoke_446.jpg,,,,,,"roboflow smoke, no scale reference"
-val/smoke_447.jpg,,,,,,"roboflow smoke, no scale reference"
-val/smoke_448.jpg,,,,,,"roboflow smoke, no scale reference"
-val/smoke_449.jpg,,,,,,"roboflow smoke, no scale reference"
-val/smoke_450.jpg,,,,,,"roboflow smoke, no scale reference"
-val/smoke_451.jpg,,,,,,"roboflow smoke, no scale reference"
-val/smoke_452.jpg,,,,,,"roboflow smoke, no scale reference"
-val/smoke_453.jpg,,,,,,"roboflow smoke, no scale reference"
-val/smoke_454.jpg,,,,,,"roboflow smoke, no scale reference"
-val/smoke_455.jpg,,,,,,"roboflow smoke, no scale reference"
-val/smoke_456.jpg,,,,,,"roboflow smoke, no scale reference"
-val/smoke_457.jpg,,,,,,"roboflow smoke, no scale reference"
-val/smoke_458.jpg,,,,,,"roboflow smoke, no scale reference"
-val/smoke_459.jpg,,,,,,"roboflow smoke, no scale reference"
-val/smoke_460.jpg,,,,,,"roboflow smoke, no scale reference"
-val/smoke_461.jpg,,,,,,"roboflow smoke, no scale reference"
-val/smoke_462.jpg,,,,,,"roboflow smoke, no scale reference"
-val/smoke_463.jpg,,,,,,"roboflow smoke, no scale reference"
-val/smoke_464.jpg,,,,,,"roboflow smoke, no scale reference"
-val/smoke_465.jpg,,,,,,"roboflow smoke, no scale reference"
-val/smoke_466.jpg,,,,,,"roboflow smoke, no scale reference"
-test/smoke_467.jpg,,,,,,"roboflow smoke, no scale reference"
-test/smoke_468.jpg,,,,,,"roboflow smoke, no scale reference"
+train/box_001.jpg,,,,,,—
+train/box_002.jpg,,,,,,—
+train/box_003.jpg,,,,,,—
+train/box_004.jpg,,,,,,—
+train/box_005.jpg,,,,,,—
+train/box_006.jpg,,,,,,—
+train/box_007.jpg,,,,,,—
+train/box_008.jpg,,,,,,—
+train/box_009.jpg,,,,,,—
+train/box_010.jpg,,,,,,—
+train/box_011.jpg,,,,,,—
+train/box_012.jpg,,,,,,—
+train/box_013.jpg,,,,,,—
+train/box_014.jpg,,,,,,—
+train/box_015.jpg,,,,,,—
+train/box_016.jpg,,,,,,—
+train/box_017.jpg,,,,,,—
+train/box_018.jpg,,,,,,—
+train/box_019.jpg,,,,,,—
+train/box_020.jpg,,,,,,—
+train/box_021.jpg,,,,,,—
+train/box_022.jpg,,,,,,—
+train/box_023.jpg,,,,,,—
+train/box_024.jpg,,,,,,—
+train/box_025.jpg,,,,,,—
+train/box_026.jpg,,,,,,—
+train/box_027.jpg,,,,,,—
+train/box_028.jpg,,,,,,—
+train/box_029.jpg,,,,,,—
+train/box_030.jpg,,,,,,—
+train/box_031.jpg,,,,,,—
+train/box_032.jpg,,,,,,—
+train/box_033.jpg,,,,,,—
+train/box_034.jpg,,,,,,—
+train/box_035.jpg,,,,,,—
+train/box_036.jpg,,,,,,—
+train/box_037.jpg,,,,,,—
+train/box_038.jpg,,,,,,—
+train/box_039.jpg,,,,,,—
+train/box_040.jpg,,,,,,—
+train/box_041.jpg,,,,,,—
+train/box_042.jpg,,,,,,—
+train/box_043.jpg,,,,,,—
+train/box_044.jpg,,,,,,—
+train/box_045.jpg,,,,,,—
+train/box_046.jpg,,,,,,—
+train/box_047.jpg,,,,,,—
+train/box_048.jpg,,,,,,—
+train/box_049.jpg,,,,,,—
+train/box_050.jpg,,,,,,—
+train/box_051.jpg,,,,,,—
+train/box_052.jpg,,,,,,—
+train/box_053.jpg,,,,,,—
+train/box_054.jpg,,,,,,—
+train/box_055.jpg,,,,,,—
+train/box_056.jpg,,,,,,—
+train/box_057.jpg,,,,,,—
+train/box_058.jpg,,,,,,—
+train/box_059.jpg,,,,,,—
+train/box_060.jpg,,,,,,—
+train/box_061.jpg,,,,,,—
+train/box_062.jpg,,,,,,—
+train/box_063.jpg,,,,,,—
+train/box_064.jpg,,,,,,—
+train/box_065.jpg,,,,,,—
+train/box_066.jpg,,,,,,—
+train/box_067.jpg,,,,,,—
+train/box_068.jpg,,,,,,—
+train/box_069.jpg,,,,,,—
+train/box_070.jpg,,,,,,—
+train/box_071.jpg,,,,,,—
+train/box_072.jpg,,,,,,—
+train/box_073.jpg,,,,,,—
+train/box_074.jpg,,,,,,—
+train/box_075.jpg,,,,,,—
+train/box_076.jpg,,,,,,—
+train/box_077.jpg,,,,,,—
+train/box_078.jpg,,,,,,—
+train/box_079.jpg,,,,,,—
+train/box_080.jpg,,,,,,—
+train/box_081.jpg,,,,,,—
+train/box_082.jpg,,,,,,—
+train/box_083.jpg,,,,,,—
+train/box_084.jpg,,,,,,—
+train/box_085.jpg,,,,,,—
+train/box_086.jpg,,,,,,—
+train/box_087.jpg,,,,,,—
+train/box_088.jpg,,,,,,—
+train/box_089.jpg,,,,,,—
+train/box_090.jpg,,,,,,—
+train/box_091.jpg,,,,,,—
+train/box_092.jpg,,,,,,—
+train/box_093.jpg,,,,,,—
+train/box_094.jpg,,,,,,—
+train/box_095.jpg,,,,,,—
+train/box_096.jpg,,,,,,—
+train/box_097.jpg,,,,,,—
+train/box_098.jpg,,,,,,—
+train/box_099.jpg,,,,,,—
+train/box_100.jpg,,,,,,—
+train/box_101.jpg,,,,,,—
+train/box_102.jpg,,,,,,—
+train/box_103.jpg,,,,,,—
+train/box_104.jpg,,,,,,—
+train/box_105.jpg,,,,,,—
+train/box_106.jpg,,,,,,—
+train/box_107.jpg,,,,,,—
+train/box_108.jpg,,,,,,—
+train/box_109.jpg,,,,,,—
+train/box_110.jpg,,,,,,—
+train/box_111.jpg,,,,,,—
+train/box_112.jpg,,,,,,—
+train/box_113.jpg,,,,,,—
+train/box_114.jpg,,,,,,—
+train/box_115.jpg,,,,,,—
+train/box_116.jpg,,,,,,—
+train/box_117.jpg,,,,,,—
+train/box_118.jpg,,,,,,—
+train/box_119.jpg,,,,,,—
+train/box_120.jpg,,,,,,—
+train/box_121.jpg,,,,,,—
+train/box_122.jpg,,,,,,—
+train/box_123.jpg,,,,,,—
+train/box_124.jpg,,,,,,—
+train/box_125.jpg,,,,,,—
+train/box_126.jpg,,,,,,—
+train/box_127.jpg,,,,,,—
+train/box_128.jpg,,,,,,—
+train/box_129.jpg,,,,,,—
+train/box_130.jpg,,,,,,—
+train/box_131.jpg,,,,,,—
+train/box_132.jpg,,,,,,—
+train/box_133.jpg,,,,,,—
+train/box_134.jpg,,,,,,—
+train/box_135.jpg,,,,,,—
+train/box_136.jpg,,,,,,—
+train/box_137.jpg,,,,,,—
+train/box_138.jpg,,,,,,—
+train/box_139.jpg,,,,,,—
+train/box_140.jpg,,,,,,—
+train/box_141.jpg,,,,,,—
+train/box_142.jpg,,,,,,—
+train/box_143.jpg,,,,,,—
+train/box_144.jpg,,,,,,—
+train/box_145.jpg,,,,,,—
+train/box_146.jpg,,,,,,—
+train/box_147.jpg,,,,,,—
+train/box_148.jpg,,,,,,—
+train/box_149.jpg,,,,,,—
+train/box_150.jpg,,,,,,—
+train/box_151.jpg,,,,,,—
+train/box_152.jpg,,,,,,—
+train/box_153.jpg,,,,,,—
+train/box_154.jpg,,,,,,—
+train/box_155.jpg,,,,,,—
+train/box_156.jpg,,,,,,—
+train/box_157.jpg,,,,,,—
+train/box_158.jpg,,,,,,—
+train/box_159.jpg,,,,,,—
+train/box_160.jpg,,,,,,—
+train/box_161.jpg,,,,,,—
+train/box_162.jpg,,,,,,—
+train/box_163.jpg,,,,,,—
+train/box_164.jpg,,,,,,—
+train/box_165.jpg,,,,,,—
+train/box_166.jpg,,,,,,—
+train/box_167.jpg,,,,,,—
+train/box_168.jpg,,,,,,—
+train/box_169.jpg,,,,,,—
+train/box_170.jpg,,,,,,—
+train/box_171.jpg,,,,,,—
+train/box_172.jpg,,,,,,—
+train/box_173.jpg,,,,,,—
+train/box_174.jpg,,,,,,—
+train/box_175.jpg,,,,,,—
+train/box_176.jpg,,,,,,—
+train/box_177.jpg,,,,,,—
+train/box_178.jpg,,,,,,—
+train/box_179.jpg,,,,,,—
+train/box_180.jpg,,,,,,—
+train/box_181.jpg,,,,,,—
+train/box_182.jpg,,,,,,—
+train/box_183.jpg,,,,,,—
+train/box_184.jpg,,,,,,—
+train/box_185.jpg,,,,,,—
+train/box_186.jpg,,,,,,—
+train/box_187.jpg,,,,,,—
+train/box_188.jpg,,,,,,—
+train/box_189.jpg,,,,,,—
+train/box_190.jpg,,,,,,—
+train/box_191.jpg,,,,,,—
+train/box_192.jpg,,,,,,—
+train/box_193.jpg,,,,,,—
+train/box_194.jpg,,,,,,—
+train/box_195.jpg,,,,,,—
+train/box_196.jpg,,,,,,—
+train/box_197.jpg,,,,,,—
+train/box_198.jpg,,,,,,—
+train/box_199.jpg,,,,,,—
+train/box_200.jpg,,,,,,—
+train/box_201.jpg,,,,,,—
+train/box_202.jpg,,,,,,—
+train/box_203.jpg,,,,,,—
+train/box_204.jpg,,,,,,—
+train/box_205.jpg,,,,,,—
+train/box_206.jpg,,,,,,—
+train/box_207.jpg,,,,,,—
+train/box_208.jpg,,,,,,—
+train/box_209.jpg,,,,,,—
+train/box_210.jpg,,,,,,—
+train/box_211.jpg,,,,,,—
+train/box_212.jpg,,,,,,—
+train/box_213.jpg,,,,,,—
+train/box_214.jpg,,,,,,—
+train/box_215.jpg,,,,,,—
+train/box_216.jpg,,,,,,—
+train/box_217.jpg,,,,,,—
+train/box_218.jpg,,,,,,—
+train/box_219.jpg,,,,,,—
+train/box_220.jpg,,,,,,—
+train/box_221.jpg,,,,,,—
+train/box_222.jpg,,,,,,—
+train/box_223.jpg,,,,,,—
+train/box_224.jpg,,,,,,—
+train/box_225.jpg,,,,,,—
+train/box_226.jpg,,,,,,—
+train/box_227.jpg,,,,,,—
+train/box_228.jpg,,,,,,—
+train/box_229.jpg,,,,,,—
+train/box_230.jpg,,,,,,—
+train/box_231.jpg,,,,,,—
+train/box_232.jpg,,,,,,—
+train/box_233.jpg,,,,,,—
+train/box_234.jpg,,,,,,—
+train/box_235.jpg,,,,,,—
+train/box_236.jpg,,,,,,—
+train/box_237.jpg,,,,,,—
+train/box_238.jpg,,,,,,—
+train/box_239.jpg,,,,,,—
+train/box_240.jpg,,,,,,—
+train/box_241.jpg,,,,,,—
+train/box_242.jpg,,,,,,—
+train/box_243.jpg,,,,,,—
+train/box_244.jpg,,,,,,—
+train/box_245.jpg,,,,,,—
+train/box_246.jpg,,,,,,—
+train/box_247.jpg,,,,,,—
+train/box_248.jpg,,,,,,—
+train/box_249.jpg,,,,,,—
+train/box_250.jpg,,,,,,—
+train/box_251.jpg,,,,,,—
+train/box_252.jpg,,,,,,—
+train/box_253.jpg,,,,,,—
+train/box_254.jpg,,,,,,—
+train/box_255.jpg,,,,,,—
+train/box_256.jpg,,,,,,—
+train/box_257.jpg,,,,,,—
+train/box_258.jpg,,,,,,—
+train/box_259.jpg,,,,,,—
+train/box_260.jpg,,,,,,—
+train/box_261.jpg,,,,,,—
+train/box_262.jpg,,,,,,—
+train/box_263.jpg,,,,,,—
+train/box_264.jpg,,,,,,—
+train/box_265.jpg,,,,,,—
+train/box_266.jpg,,,,,,—
+train/box_267.jpg,,,,,,—
+train/box_268.jpg,,,,,,—
+train/box_269.jpg,,,,,,—
+train/box_270.jpg,,,,,,—
+train/box_271.jpg,,,,,,—
+train/box_272.jpg,,,,,,—
+train/box_273.jpg,,,,,,—
+train/box_274.jpg,,,,,,—
+train/box_275.jpg,,,,,,—
+train/box_276.jpg,,,,,,—
+train/box_277.jpg,,,,,,—
+train/box_278.jpg,,,,,,—
+train/box_279.jpg,,,,,,—
+train/box_280.jpg,,,,,,—
+train/box_281.jpg,,,,,,—
+train/box_282.jpg,,,,,,—
+train/box_283.jpg,,,,,,—
+train/box_284.jpg,,,,,,—
+train/box_285.jpg,,,,,,—
+train/box_286.jpg,,,,,,—
+train/box_287.jpg,,,,,,—
+train/box_288.jpg,,,,,,—
+train/box_289.jpg,,,,,,—
+train/box_290.jpg,,,,,,—
+train/box_291.jpg,,,,,,—
+train/box_292.jpg,,,,,,—
+train/box_293.jpg,,,,,,—
+train/box_294.jpg,,,,,,—
+train/box_295.jpg,,,,,,—
+train/box_296.jpg,,,,,,—
+train/box_297.jpg,,,,,,—
+train/box_298.jpg,,,,,,—
+train/box_299.jpg,,,,,,—
+train/box_300.jpg,,,,,,—
+train/box_301.jpg,,,,,,—
+train/box_302.jpg,,,,,,—
+train/box_303.jpg,,,,,,—
+train/box_304.jpg,,,,,,—
+train/box_305.jpg,,,,,,—
+train/box_306.jpg,,,,,,—
+train/box_307.jpg,,,,,,—
+train/box_308.jpg,,,,,,—
+train/box_309.jpg,,,,,,—
+train/box_310.jpg,,,,,,—
+train/box_311.jpg,,,,,,—
+train/box_312.jpg,,,,,,—
+train/box_313.jpg,,,,,,—
+train/box_314.jpg,,,,,,—
+train/box_315.jpg,,,,,,—
+train/box_316.jpg,,,,,,—
+train/box_317.jpg,,,,,,—
+train/box_318.jpg,,,,,,—
+train/box_319.jpg,,,,,,—
+train/box_320.jpg,,,,,,—
+train/box_321.jpg,,,,,,—
+train/box_322.jpg,,,,,,—
+train/box_323.jpg,,,,,,—
+train/box_324.jpg,,,,,,—
+train/box_325.jpg,,,,,,—
+train/box_326.jpg,,,,,,—
+train/box_327.jpg,,,,,,—
+train/box_328.jpg,,,,,,—
+train/box_329.jpg,,,,,,—
+train/box_330.jpg,,,,,,—
+train/box_331.jpg,,,,,,—
+train/box_332.jpg,,,,,,—
+train/box_333.jpg,,,,,,—
+train/box_334.jpg,,,,,,—
+train/box_335.jpg,,,,,,—
+train/box_336.jpg,,,,,,—
+train/box_337.jpg,,,,,,—
+train/box_338.jpg,,,,,,—
+train/box_339.jpg,,,,,,—
+train/box_340.jpg,,,,,,—
+train/box_341.jpg,,,,,,—
+train/box_342.jpg,,,,,,—
+train/box_343.jpg,,,,,,—
+train/box_344.jpg,,,,,,—
+train/box_345.jpg,,,,,,—
+train/box_346.jpg,,,,,,—
+train/box_347.jpg,,,,,,—
+train/box_348.jpg,,,,,,—
+train/box_349.jpg,,,,,,—
+train/box_350.jpg,,,,,,—
+train/box_351.jpg,,,,,,—
+train/box_352.jpg,,,,,,—
+train/box_353.jpg,,,,,,—
+train/box_354.jpg,,,,,,—
+train/box_355.jpg,,,,,,—
+train/box_356.jpg,,,,,,—
+train/box_357.jpg,,,,,,—
+train/box_358.jpg,,,,,,—
+train/box_359.jpg,,,,,,—
+train/box_360.jpg,,,,,,—
+train/box_361.jpg,,,,,,—
+train/box_362.jpg,,,,,,—
+train/box_363.jpg,,,,,,—
+train/box_364.jpg,,,,,,—
+train/box_365.jpg,,,,,,—
+train/box_366.jpg,,,,,,—
+train/box_367.jpg,,,,,,—
+train/box_368.jpg,,,,,,—
+train/box_369.jpg,,,,,,—
+train/box_370.jpg,,,,,,—
+train/box_371.jpg,,,,,,—
+train/box_372.jpg,,,,,,—
+train/box_373.jpg,,,,,,—
+train/box_374.jpg,,,,,,—
+train/box_375.jpg,,,,,,—
+train/box_376.jpg,,,,,,—
+train/box_377.jpg,,,,,,—
+train/box_378.jpg,,,,,,—
+train/box_379.jpg,,,,,,—
+train/box_380.jpg,,,,,,—
+train/box_381.jpg,,,,,,—
+train/box_382.jpg,,,,,,—
+train/box_383.jpg,,,,,,—
+train/box_384.jpg,,,,,,—
+train/box_385.jpg,,,,,,—
+train/box_386.jpg,,,,,,—
+train/box_387.jpg,,,,,,—
+train/box_388.jpg,,,,,,—
+train/box_389.jpg,,,,,,—
+train/box_390.jpg,,,,,,—
+train/box_391.jpg,,,,,,—
+train/box_392.jpg,,,,,,—
+train/box_393.jpg,,,,,,—
+train/box_394.jpg,,,,,,—
+train/box_395.jpg,,,,,,—
+train/box_396.jpg,,,,,,—
+train/box_397.jpg,,,,,,—
+train/box_398.jpg,,,,,,—
+train/box_399.jpg,,,,,,—
+train/box_400.jpg,,,,,,—
+train/box_401.jpg,,,,,,—
+train/box_402.jpg,,,,,,—
+train/box_403.jpg,,,,,,—
+train/box_404.jpg,,,,,,—
+train/box_405.jpg,,,,,,—
+train/box_406.jpg,,,,,,—
+train/box_407.jpg,,,,,,—
+train/box_408.jpg,,,,,,—
+train/box_409.jpg,,,,,,—
+train/box_410.jpg,,,,,,—
+train/box_411.jpg,,,,,,—
+train/box_412.jpg,,,,,,—
+train/box_413.jpg,,,,,,—
+train/box_414.jpg,,,,,,—
+train/box_415.jpg,,,,,,—
+train/box_416.jpg,,,,,,—
+train/box_417.jpg,,,,,,—
+train/box_418.jpg,,,,,,—
+train/box_419.jpg,,,,,,—
+train/box_420.jpg,,,,,,—
+train/box_421.jpg,,,,,,—
+train/box_422.jpg,,,,,,—
+train/box_423.jpg,,,,,,—
+train/box_424.jpg,,,,,,—
+train/box_425.jpg,,,,,,—
+train/box_426.jpg,,,,,,—
+train/box_427.jpg,,,,,,—
+train/box_428.jpg,,,,,,—
+train/box_429.jpg,,,,,,—
+train/box_430.jpg,,,,,,—
+train/box_431.jpg,,,,,,—
+val/box_432.jpg,,,,,,—
+val/box_433.jpg,,,,,,—
+val/box_434.jpg,,,,,,—
+val/box_435.jpg,,,,,,—
+val/box_436.jpg,,,,,,—
+val/box_437.jpg,,,,,,—
+val/box_438.jpg,,,,,,—
+val/box_439.jpg,,,,,,—
+val/box_440.jpg,,,,,,—
+val/box_441.jpg,,,,,,—
+val/box_442.jpg,,,,,,—
+val/box_443.jpg,,,,,,—
+val/box_444.jpg,,,,,,—
+val/box_445.jpg,,,,,,—
+val/box_446.jpg,,,,,,—
+val/box_447.jpg,,,,,,—
+val/box_448.jpg,,,,,,—
+val/box_449.jpg,,,,,,—
+val/box_450.jpg,,,,,,—
+val/box_451.jpg,,,,,,—
+val/box_452.jpg,,,,,,—
+val/box_453.jpg,,,,,,—
+val/box_454.jpg,,,,,,—
+val/box_455.jpg,,,,,,—
+val/box_456.jpg,,,,,,—
+val/box_457.jpg,,,,,,—
+val/box_458.jpg,,,,,,—
+val/box_459.jpg,,,,,,—
+val/box_460.jpg,,,,,,—
+val/box_461.jpg,,,,,,—
+val/box_462.jpg,,,,,,—
+val/box_463.jpg,,,,,,—
+val/box_464.jpg,,,,,,—
+val/box_465.jpg,,,,,,—
+val/box_466.jpg,,,,,,—
+test/box_467.jpg,,,,,,—
+test/box_468.jpg,,,,,,—

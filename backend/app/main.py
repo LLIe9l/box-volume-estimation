@@ -168,7 +168,7 @@ def create_app() -> FastAPI:
                         "введите px_per_cm вручную"
                     ),
                 )
-            effective_px_per_cm = compute_px_per_cm(f_35mm, img_w, camera_height_cm)
+            effective_px_per_cm = compute_px_per_cm(f_35mm, max(img_w, img_h), camera_height_cm)
             px_per_cm_source = "exif"
         else:
             assert px_per_cm is not None

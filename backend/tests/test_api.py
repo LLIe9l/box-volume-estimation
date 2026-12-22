@@ -211,6 +211,26 @@ def test_predict_auto_px_per_cm_from_exif(client: TestClient):
     assert body["count"] == 2
 
 
+def test_predict_auto_px_per_cm_portrait_matches_landscape(client: TestClient):
+    """Портретный кадр (720x1280) даёт тот же px_per_cm, что и ландшафтный (1280x720)."""
+    landscape = _make_jpeg_with_focal(1280, 720, focal_35mm=26)
+    portrait = _make_jpeg_with_focal(720, 1280, focal_35mm=26)
+
+    resp_l = client.post(
+        "/predict",
+        files={"file": ("land.jpg", landscape, "image/jpeg")},
+        data={"height_cm": "20.0", "camera_height_cm": "50.0"},
+    )
+    resp_p = client.post(
+        "/predict",
+        files={"file": ("port.jpg", portrait, "image/jpeg")},
+        data={"height_cm": "20.0", "camera_height_cm": "50.0"},
+    )
+    assert resp_l.status_code == 200
+    assert resp_p.status_code == 200
+    assert resp_p.json()["px_per_cm"] == pytest.approx(resp_l.json()["px_per_cm"], rel=1e-4)
+
+
 def test_predict_camera_height_without_exif_returns_422(client: TestClient):
     """Если задан camera_height_cm, но EXIF-тега нет, возвращается 422."""
     img_bytes = _make_png_bytes(800, 600)

@@ -64,6 +64,13 @@ function parseConfThreshold(raw) {
   return num;
 }
 
+function validateFieldValue(raw, parsedVal, emptyMsg, invalidMsg) {
+  if (!raw.trim()) {
+    return emptyMsg;
+  }
+  return parsedVal === null ? invalidMsg : '';
+}
+
 function setFieldError(inputEl, errorEl, message) {
   inputEl.setAttribute('aria-invalid', String(Boolean(message)));
   errorEl.textContent = message;
@@ -136,33 +143,30 @@ function init() {
     const pxVal = pxRaw ? parsePositiveNumber(pxRaw) : null;
     const confVal = parseConfThreshold(elements.confInput.value);
 
-    const heightErr =
-      elements.heightInput.value.trim() && heightVal === null
-        ? 'Высота должна быть больше 0.'
-        : !elements.heightInput.value.trim()
-          ? 'Укажите высоту коробки.'
-          : '';
-    const cameraHeightErr =
-      cameraHeightRaw && cameraHeightVal === null ? 'Высота камеры должна быть больше 0.' : '';
-
-    let pxErr = '';
-    if (!cameraHeightRaw) {
-      pxErr =
-        pxRaw && pxVal === null
-          ? 'Масштаб должен быть больше 0.'
-          : !pxRaw
-            ? 'Укажите масштаб или высоту камеры.'
-            : '';
-    } else if (pxRaw && pxVal === null) {
-      pxErr = 'Масштаб должен быть больше 0.';
-    }
-
-    const confErr =
-      elements.confInput.value.trim() && confVal === null
-        ? 'Допустимо значение от 0.01 до 1.0.'
-        : !elements.confInput.value.trim()
-          ? 'Укажите порог уверенности.'
-          : '';
+    const heightErr = validateFieldValue(
+      elements.heightInput.value,
+      heightVal,
+      'Укажите высоту коробки.',
+      'Высота должна быть больше 0.',
+    );
+    const cameraHeightErr = validateFieldValue(
+      cameraHeightRaw,
+      cameraHeightVal,
+      '',
+      'Высота камеры должна быть больше 0.',
+    );
+    const pxErr = validateFieldValue(
+      pxRaw,
+      pxVal,
+      cameraHeightRaw ? '' : 'Укажите масштаб или высоту камеры.',
+      'Масштаб должен быть больше 0.',
+    );
+    const confErr = validateFieldValue(
+      elements.confInput.value,
+      confVal,
+      'Укажите порог уверенности.',
+      'Допустимо значение от 0.01 до 1.0.',
+    );
 
     setFieldError(elements.heightInput, elements.heightError, heightErr);
     setFieldError(elements.cameraHeightInput, elements.cameraHeightError, cameraHeightErr);

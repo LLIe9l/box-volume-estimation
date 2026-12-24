@@ -3,7 +3,8 @@
 Курсовой проект: веб-приложение с ML-бэкендом для автоматического обнаружения прямоугольных коробок на снимках сверху (top-down view), измерения их длины и ширины в сантиметрах по известному масштабу и расчёта объёма.
 
 - Репозиторий: [https://github.com/LLIe9l/box-volume-estimation](https://github.com/LLIe9l/box-volume-estimation)
-- Скриншоты интерфейса: [docs/screenshots/ui-final/](docs/screenshots/ui-final/)
+- Развёрнутый сервис (VPS Beget, Docker): `http://45.90.32.76/` (`http://45.90.32.76/docs`)
+- Скриншоты интерфейса: [docs/screenshots/dataset/](docs/screenshots/dataset/)
 
 ## Подход
 
@@ -27,7 +28,7 @@
 ## Технологический стек
 
 - **ML / CV:** Ultralytics `YOLO26n`, PyTorch, OpenCV, Pillow, NumPy
-- **Backend:** FastAPI, Uvicorn, Pydantic, Pytest, Ruff
+- **Backend:** FastAPI, Uvicorn, Pydantic
 - **Frontend:** Статический HTML + CSS + JavaScript (ES-модули, SVG-оверлей, без сборщиков и внешних библиотек; раздаётся самим FastAPI)
 
 ## Структура репозитория
@@ -35,10 +36,8 @@
 ```text
 kyrsovaya/
 ├── backend/                     Серверная часть на FastAPI
-│   ├── app/                     Основной код API: маршруты (main.py), схемы (schemas.py), детекторы (detector*.py), геометрия (geometry.py), EXIF (exif.py)
-│   ├── tests/                   Модульные и интеграционные тесты pytest (69 тестов для проверки API, геометрии, EXIF и MAE)
-│   ├── requirements.txt         Зависимости Python (FastAPI, Ultralytics, PyTorch, Pillow, OpenCV)
-│   └── pyproject.toml           Конфигурация pytest и линтера ruff
+│   ├── app/                     Основной код API: маршруты (main.py), схемы (schemas.py), детектор (detector.py, detector_yolo.py), геометрия (geometry.py), EXIF (exif.py)
+│   └── requirements.txt         Зависимости Python (FastAPI, Ultralytics, PyTorch, Pillow, OpenCV)
 ├── frontend/                    Статический веб-интерфейс (без сборщиков и CDN)
 │   ├── index.html               Единая HTML5-страница приложения
 │   └── assets/                  Статические ресурсы интерфейса
@@ -81,7 +80,7 @@ python -m venv .venv
 pip install -r backend/requirements.txt
 
 cd backend
-$env:DETECTOR='stub'   # или 'yolo' для инференса моделью
+$env:DETECTOR='yolo'
 ..\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
@@ -90,15 +89,8 @@ $env:DETECTOR='stub'   # или 'yolo' для инференса моделью
 - Swagger UI: `http://127.0.0.1:8000/docs`
 
 **Переменные окружения бэкенда:**
-- `DETECTOR=stub|yolo` — режим детектора (`stub` по умолчанию для быстрых тестов и разработки интерфейса; `yolo` для инференса реальной моделью).
+- `DETECTOR=yolo` — режим детектора (по умолчанию `yolo`, поддерживается только `yolo`).
 - `YOLO_MODEL_PATH` — необязательный путь к весам `.pt` (по умолчанию используется `models/best.pt`, затем `yolo26n.pt`).
-
-### Запуск тестов
-
-```powershell
-cd backend
-..\.venv\Scripts\python.exe -m pytest -m "not slow"
-```
 
 ## Данные и веса модели
 
@@ -111,9 +103,10 @@ cd backend
 
 **Готово:**
 - Документация (`SPEC.md`, `PLAN.md`, `PROGRESS.md`, `AGENTS.md`) и тренировочный пайплайн `scripts/{validate_dataset,train,evaluate,measure_mae}.py`.
-- Модуль расчёта размеров, объёма, масштаба и MAE (`backend/app/geometry.py`) + извлечение EXIF `FocalLengthIn35mmFilm` (`backend/app/exif.py`), 70 быстрых тестов `pytest` + `ruff`.
-- FastAPI-сервер (`/`, `/assets`, `/health`, `/predict`, `/docs`) со стаб- и YOLO-детектором за флагом `DETECTOR=stub|yolo` (масштаб `px_per_cm` вычисляется из EXIF `FocalLengthIn35mmFilm` и обязательной высоты `camera_height_cm`).
-- Статический адаптивный фронтенд (`frontend/`): mobile-first, дизайн-токены, загрузка, поля высоты/масштаба/высоты камеры, SVG-оверлей bbox, карточки на мобильных / сортируемая таблица на десктопе, экспорт CSV и JSON.
+- Модуль расчёта размеров, объёма, масштаба и MAE (`backend/app/geometry.py`) + извлечение EXIF `FocalLengthIn35mmFilm` (`backend/app/exif.py`).
+- FastAPI-сервер (`/`, `/assets`, `/health`, `/predict`, `/docs`) с детектором `YOLO26n` (`DETECTOR=yolo`, масштаб `px_per_cm` вычисляется из EXIF `FocalLengthIn35mmFilm` и обязательной высоты `camera_height_cm`).
+- Статический адаптивный фронтенд (`frontend/`): mobile-first, дизайн-токены, загрузка, поля высоты коробки/камеры/порога уверенности, SVG-оверлей bbox, карточки на мобильных / сортируемая таблица на десктопе, экспорт CSV и JSON.
+- Обучение на GPU (`NVIDIA GeForce RTX 3060`, `torch 2.14.1+cu126`, `CUDA 12.6`, `epochs=10`, `batch=8`, `imgsz=640`): `val` `mAP50 = 0.982`, `mAP50-95 = 0.933`; `test` `mAP50 = 0.9849`, `mAP50-95 = 0.9219`, `precision = 0.9323`, `recall = 0.9833`; `MAE_width_px = 2.0761`, `MAE_length_px = 2.2438` (`308/308` GT).
 - Репозиторий на GitHub: `https://github.com/LLIe9l/box-volume-estimation`.
 - Развёрнутый сервис (VPS Beget, Docker): `http://45.90.32.76/` (`http://45.90.32.76/docs`).
 

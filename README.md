@@ -34,20 +34,27 @@
 
 ```text
 kyrsovaya/
-├── backend/
-│   ├── app/           main.py, schemas.py, detector*.py, geometry.py, exif.py
-│   ├── tests/         pytest-тесты (TDD)
-│   └── requirements.txt, pyproject.toml
-├── frontend/
-│   ├── index.html
-│   └── assets/{css/styles.css, js/{config,api,ui,main}.js}
-├── scripts/           train.py, evaluate.py, measure_mae.py, validate_dataset.py
-├── data/              data.yaml, README.md (изображения/метки — в .gitignore)
-├── docs/              TRAINING.md, DATASET.md, screenshots/dataset/
-├── README.md, SPEC.md, PLAN.md, PROGRESS.md, AGENTS.md
-├── .gitignore
-├── models/            (в .gitignore)
-└── runs/              (в .gitignore)
+├── backend/                     Серверная часть на FastAPI
+│   ├── app/                     Основной код API (main.py, schemas.py, detector*.py, geometry.py, exif.py)
+│   ├── tests/                   Модульные и интеграционные тесты pytest (69 тестов)
+│   ├── requirements.txt         Зависимости Python (FastAPI, Ultralytics, PyTorch, Pillow, OpenCV)
+│   └── pyproject.toml           Конфигурация pytest и линтера ruff
+├── frontend/                    Статический веб-интерфейс (без сборщиков и CDN)
+│   ├── index.html               Единая HTML5-страница приложения
+│   └── assets/                  Ресурсы интерфейса: стили (css/styles.css) и ES-модули (js/{config,api,ui,main}.js)
+├── scripts/                     Утилиты ML-пайплайна (train.py, evaluate.py, measure_mae.py, validate_dataset.py)
+├── data/                        Конфигурация датасета (data.yaml, README.md; изображения/метки — в .gitignore)
+├── docs/                        Документация обучения и датасета (TRAINING.md, DATASET.md, screenshots/dataset/)
+├── Dockerfile                   CPU-образ Docker для развёртывания на VPS
+├── .dockerignore                Исключения при сборке Docker-образа
+├── .gitignore                   Исключения Git (.venv, веса, датасет, кэши)
+├── README.md                    Описание проекта, структура и быстрый старт
+├── SPEC.md                      Техническая спецификация и контракт API
+├── PLAN.md                      Поэтапный план разработки
+├── PROGRESS.md                  Журнал прогресса, метрик и коммитов
+├── AGENTS.md                    Правила и ограничения для разработки
+├── models/                      Обученные веса best.pt (в .gitignore)
+└── runs/                        Артефакты обучения и оценки YOLO (в .gitignore)
 ```
 
 ## Быстрый старт

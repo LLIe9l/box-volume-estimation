@@ -129,3 +129,4 @@
 - **Датасет и GPU-обучение:** 468 изображений (`box_001.jpg`..`box_468.jpg`, 1 класс `box`), сплиты 70/15/15 (`328 / 70 / 70`). Модель `YOLO26n` обучена на `NVIDIA GeForce RTX 3060` (`torch 2.14.1+cu126`, `CUDA 12.6`, `epochs=10`, `batch=8`, `imgsz=640`, `seed=42`).
 - **Метрики:** `val` `mAP50 = 0.982`, `mAP50-95 = 0.933`; `test` `mAP50 = 0.9849`, `mAP50-95 = 0.9219`, `precision = 0.9323`, `recall = 0.9833`; `MAE_width_px = 2.0761`, `MAE_length_px = 2.2438` (`308/308` GT).
 - **Деплой:** Docker-контейнер на VPS Beget (`Ubuntu 24.04`, `http://45.90.32.76/`).
+- **Финальная чистка:** удалены `detector_stub.py`, `backend/tests/`, `backend/pyproject.toml`, локальные `backend/runs/`; `DETECTOR=yolo` обязателен.

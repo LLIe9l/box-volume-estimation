@@ -1,225 +1,103 @@
-"""Скрипт расчёта MAE ширины, длины и объёма на тестовой выборке относительно ручной разметки."""
+"""Скрипт расчёта MAE ширины и длины (в пикселях) на тестовой выборке."""
 
 import argparse
 import csv
 import json
-import sys
 from pathlib import Path
 from typing import Any
-
-# Добавляем backend/ в sys.path, чтобы скрипт запускался напрямую из корня проекта.
-_BACKEND_DIR = Path(__file__).resolve().parents[1] / "backend"
-if str(_BACKEND_DIR) not in sys.path:
-    sys.path.insert(0, str(_BACKEND_DIR))
-
-from app.geometry import (  # noqa: E402
-    BBoxXYXY,
-    calculate_box_measurement,
-    match_predictions_to_ground_truth,
-    yolo_norm_to_xyxy,
-)
 
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
 
 
+def yolo_norm_to_xyxy(
+    xc: float, yc: float, w: float, h: float, img_w: int, img_h: int
+) -> tuple[float, float, float, float]:
+    """Переводит нормализованные координаты YOLO (xc, yc, w, h) в пиксели (x1, y1, x2, y2)."""
+    half_w = (w * img_w) / 2.0
+    half_h = (h * img_h) / 2.0
+    cx = xc * img_w
+    cy = yc * img_h
+    return (cx - half_w, cy - half_h, cx + half_w, cy + half_h)
+
+
+def calculate_iou(
+    box_a: tuple[float, float, float, float],
+    box_b: tuple[float, float, float, float],
+) -> float:
+    """Вычисляет Intersection over Union (IoU) для двух прямоугольных рамок."""
+    inter_x1 = max(box_a[0], box_b[0])
+    inter_y1 = max(box_a[1], box_b[1])
+    inter_x2 = min(box_a[2], box_b[2])
+    inter_y2 = min(box_a[3], box_b[3])
+
+    inter_area = max(0.0, inter_x2 - inter_x1) * max(0.0, inter_y2 - inter_y1)
+    area_a = max(0.0, box_a[2] - box_a[0]) * max(0.0, box_a[3] - box_a[1])
+    area_b = max(0.0, box_b[2] - box_b[0]) * max(0.0, box_b[3] - box_b[1])
+    union_area = area_a + area_b - inter_area
+    return inter_area / union_area if union_area > 0.0 else 0.0
+
+
+def match_predictions_to_ground_truth(
+    pred_boxes: list[tuple[float, float, float, float]],
+    gt_boxes: list[tuple[float, float, float, float]],
+    iou_threshold: float = 0.5,
+) -> list[tuple[int, int, float]]:
+    """Жадно сопоставляет рамки pred и gt по убыванию IoU; возвращает (p_idx, g_idx, iou)."""
+    candidates = [
+        (calculate_iou(pred, gt), p_idx, g_idx)
+        for p_idx, pred in enumerate(pred_boxes)
+        for g_idx, gt in enumerate(gt_boxes)
+        if calculate_iou(pred, gt) >= iou_threshold
+    ]
+    candidates.sort(key=lambda item: item[0], reverse=True)
+
+    used_pred: set[int] = set()
+    used_gt: set[int] = set()
+    matches: list[tuple[int, int, float]] = []
+    for iou, p_idx, g_idx in candidates:
+        if p_idx not in used_pred and g_idx not in used_gt:
+            used_pred.add(p_idx)
+            used_gt.add(g_idx)
+            matches.append((p_idx, g_idx, iou))
+    return matches
+
+
 def load_yolo_gt_boxes(
-    label_path: Path,
-    image_width: int,
-    image_height: int,
-) -> list[BBoxXYXY]:
-    """Читает файл разметки YOLO (.txt) и переводит рамки в пиксели (x1, y1, x2, y2)."""
+    label_path: Path, img_w: int, img_h: int
+) -> list[tuple[float, float, float, float]]:
+    """Читает файл разметки YOLO (.txt) и переводит рамки в пиксели."""
     if not label_path.is_file():
         return []
-
-    boxes: list[BBoxXYXY] = []
+    boxes: list[tuple[float, float, float, float]] = []
     for raw_line in label_path.read_text(encoding="utf-8").splitlines():
-        line = raw_line.strip()
-        if not line:
-            continue
-        parts = line.split()
-        if len(parts) != 5:
-            continue
-        _, xc, yc, w, h = parts
-        boxes.append(
-            yolo_norm_to_xyxy(
-                x_center=float(xc),
-                y_center=float(yc),
-                width=float(w),
-                height=float(h),
-                image_width=image_width,
-                image_height=image_height,
-            )
-        )
+        parts = raw_line.strip().split()
+        if len(parts) == 5:
+            _, xc, yc, w, h = parts
+            boxes.append(yolo_norm_to_xyxy(float(xc), float(yc), float(w), float(h), img_w, img_h))
     return boxes
 
 
-def evaluate_image_boxes(
-    image_name: str,
-    gt_boxes: list[BBoxXYXY],
-    pred_boxes: list[BBoxXYXY],
-    px_per_cm: float,
-    height_cm: float,
-    iou_threshold: float = 0.5,
-) -> list[dict[str, Any]]:
-    """Сопоставляет рамки GT и предсказания по IoU >= iou_threshold и считает ошибки."""
-    matches = match_predictions_to_ground_truth(pred_boxes, gt_boxes, iou_threshold)
-    rows: list[dict[str, Any]] = []
-
-    for p_idx, g_idx, iou in matches:
-        gt_m = calculate_box_measurement(gt_boxes[g_idx], px_per_cm=px_per_cm, height_cm=height_cm)
-        pred_m = calculate_box_measurement(
-            pred_boxes[p_idx], px_per_cm=px_per_cm, height_cm=height_cm
-        )
-
-        rows.append(
-            {
-                "image": image_name,
-                "gt_id": g_idx + 1,
-                "pred_id": p_idx + 1,
-                "iou": round(iou, 4),
-                "width_err_px": round(abs(pred_m["width_px"] - gt_m["width_px"]), 4),
-                "length_err_px": round(abs(pred_m["length_px"] - gt_m["length_px"]), 4),
-                "width_err_cm": round(abs(pred_m["width_cm"] - gt_m["width_cm"]), 4),
-                "length_err_cm": round(abs(pred_m["length_cm"] - gt_m["length_cm"]), 4),
-                "volume_err_cm3": round(abs(pred_m["volume_cm3"] - gt_m["volume_cm3"]), 4),
-            }
-        )
-
-    return rows
-
-
-def summarize_mae_rows(
-    rows: list[dict[str, Any]],
-    count_gt: int,
-    count_pred: int,
-) -> dict[str, Any]:
-    """Агрегирует micro-average MAE по всем совпавшим объектам."""
-    matched = len(rows)
-    if matched == 0:
-        return {
-            "MAE_width_px": None,
-            "MAE_length_px": None,
-            "MAE_width_cm": None,
-            "MAE_length_cm": None,
-            "count_matched": 0,
-            "count_gt": count_gt,
-            "count_pred": count_pred,
-        }
-
-    return {
-        "MAE_width_px": round(sum(r["width_err_px"] for r in rows) / matched, 4),
-        "MAE_length_px": round(sum(r["length_err_px"] for r in rows) / matched, 4),
-        "MAE_width_cm": round(sum(r["width_err_cm"] for r in rows) / matched, 4),
-        "MAE_length_cm": round(sum(r["length_err_cm"] for r in rows) / matched, 4),
-        "count_matched": matched,
-        "count_gt": count_gt,
-        "count_pred": count_pred,
-    }
-
-
-def write_mae_outputs(
-    rows: list[dict[str, Any]],
-    summary: dict[str, Any],
-    csv_path: Path,
-    summary_path: Path,
-) -> None:
-    """Сохраняет детальный отчёт mae.csv и сводку mae_summary.json."""
-    csv_path.parent.mkdir(parents=True, exist_ok=True)
-    summary_path.parent.mkdir(parents=True, exist_ok=True)
-
-    fieldnames = [
-        "image",
-        "gt_id",
-        "pred_id",
-        "iou",
-        "width_err_px",
-        "length_err_px",
-        "width_err_cm",
-        "length_err_cm",
-        "volume_err_cm3",
-    ]
-    with csv_path.open("w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
-        writer.writeheader()
-        for row in rows:
-            writer.writerow(row)
-
-    summary_path.write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
-
-
-def parse_args() -> argparse.Namespace:
-    """Разбирает аргументы командной строки."""
-    parser = argparse.ArgumentParser(
-        description="Расчёт MAE размеров и объёма на тестовой выборке."
-    )
-    parser.add_argument(
-        "--weights",
-        type=Path,
-        default=Path("runs/train/exp/weights/best.pt"),
-        help="Путь к весам best.pt",
-    )
-    parser.add_argument(
-        "--images-dir",
-        type=Path,
-        default=Path("data/images/test"),
-        help="Папка с тестовыми изображениями",
-    )
-    parser.add_argument(
-        "--labels-dir",
-        type=Path,
-        default=Path("data/labels/test"),
-        help="Папка с эталонной YOLO-разметкой",
-    )
-    parser.add_argument("--px-per-cm", type=float, default=10.0, help="Масштаб по умолчанию")
-    parser.add_argument("--height-cm", type=float, default=20.0, help="Высота по умолчанию (см)")
-    parser.add_argument(
-        "--scales-json",
-        type=Path,
-        default=None,
-        help="Опциональный JSON {filename: {px_per_cm, height_cm}} для каждого фото",
-    )
-    parser.add_argument("--conf", type=float, default=0.25, help="Порог confidence (0.25)")
-    parser.add_argument("--iou", type=float, default=0.45, help="Порог NMS IoU (0.45)")
-    parser.add_argument(
-        "--match-iou",
-        type=float,
-        default=0.5,
-        help="Порог IoU для сопоставления GT и предсказаний (0.5)",
-    )
-    parser.add_argument(
-        "--csv-out",
-        type=Path,
-        default=Path("runs/eval/mae.csv"),
-        help="Путь для сохранения mae.csv",
-    )
-    parser.add_argument(
-        "--summary-out",
-        type=Path,
-        default=Path("runs/eval/mae_summary.json"),
-        help="Путь для сохранения mae_summary.json",
-    )
-    return parser.parse_args()
-
-
 def main() -> int:
-    """Точка входа расчёта MAE на тестовых фото."""
-    args = parse_args()
+    parser = argparse.ArgumentParser(description="Расчёт MAE ширины и длины (px) на тестовой выборке.")
+    parser.add_argument("--weights", type=Path, default=Path("runs/train/exp/weights/best.pt"))
+    parser.add_argument("--images-dir", type=Path, default=Path("data/images/test"))
+    parser.add_argument("--labels-dir", type=Path, default=Path("data/labels/test"))
+    parser.add_argument("--conf", type=float, default=0.25)
+    parser.add_argument("--iou", type=float, default=0.45)
+    parser.add_argument("--match-iou", type=float, default=0.5)
+    parser.add_argument("--csv-out", type=Path, default=Path("runs/eval/mae.csv"))
+    parser.add_argument("--summary-out", type=Path, default=Path("runs/eval/mae_summary.json"))
+    args = parser.parse_args()
 
     from PIL import Image, ImageOps
     from ultralytics import YOLO
 
-    scales_map: dict[str, dict[str, float]] = {}
-    if args.scales_json and args.scales_json.is_file():
-        scales_map = json.loads(args.scales_json.read_text(encoding="utf-8"))
-
     model = YOLO(str(args.weights))
     images = sorted(
-        p
-        for p in args.images_dir.iterdir()
-        if p.is_file() and p.suffix.lower() in IMAGE_EXTENSIONS
+        p for p in args.images_dir.iterdir() if p.is_file() and p.suffix.lower() in IMAGE_EXTENSIONS
     )
 
-    all_rows: list[MatchedPairRow] = []
+    rows: list[dict[str, Any]] = []
     total_gt = 0
     total_pred = 0
 
@@ -228,15 +106,11 @@ def main() -> int:
             img = ImageOps.exif_transpose(raw_img).convert("RGB")
         img_w, img_h = img.size
 
-        gt_boxes = load_yolo_gt_boxes(
-            args.labels_dir / f"{img_path.stem}.txt",
-            image_width=img_w,
-            image_height=img_h,
-        )
+        gt_boxes = load_yolo_gt_boxes(args.labels_dir / f"{img_path.stem}.txt", img_w, img_h)
         total_gt += len(gt_boxes)
 
         results = model.predict(source=img, conf=args.conf, iou=args.iou, verbose=False)
-        pred_boxes: list[BBoxXYXY] = []
+        pred_boxes: list[tuple[float, float, float, float]] = []
         if results and results[0].boxes is not None and len(results[0].boxes) > 0:
             for coords in results[0].boxes.xyxy.cpu().tolist():
                 x1, y1, x2, y2 = (float(c) for c in coords)
@@ -244,23 +118,38 @@ def main() -> int:
                     pred_boxes.append((x1, y1, x2, y2))
         total_pred += len(pred_boxes)
 
-        meta = scales_map.get(img_path.name, {})
-        px_per_cm = float(meta.get("px_per_cm", args.px_per_cm))
-        height_cm = float(meta.get("height_cm", args.height_cm))
-
-        all_rows.extend(
-            evaluate_image_boxes(
-                image_name=img_path.name,
-                gt_boxes=gt_boxes,
-                pred_boxes=pred_boxes,
-                px_per_cm=px_per_cm,
-                height_cm=height_cm,
-                iou_threshold=args.match_iou,
+        for p_idx, g_idx, iou in match_predictions_to_ground_truth(pred_boxes, gt_boxes, args.match_iou):
+            px1, py1, px2, py2 = pred_boxes[p_idx]
+            gx1, gy1, gx2, gy2 = gt_boxes[g_idx]
+            rows.append(
+                {
+                    "image": img_path.name,
+                    "gt_id": g_idx + 1,
+                    "pred_id": p_idx + 1,
+                    "iou": round(iou, 4),
+                    "width_err_px": round(abs((px2 - px1) - (gx2 - gx1)), 4),
+                    "length_err_px": round(abs((py2 - py1) - (gy2 - gy1)), 4),
+                }
             )
-        )
 
-    summary = summarize_mae_rows(all_rows, count_gt=total_gt, count_pred=total_pred)
-    write_mae_outputs(all_rows, summary, args.csv_out, args.summary_out)
+    matched = len(rows)
+    summary: dict[str, Any] = {
+        "MAE_width_px": round(sum(r["width_err_px"] for r in rows) / matched, 4) if matched else None,
+        "MAE_length_px": round(sum(r["length_err_px"] for r in rows) / matched, 4) if matched else None,
+        "count_matched": matched,
+        "count_gt": total_gt,
+        "count_pred": total_pred,
+    }
+
+    args.csv_out.parent.mkdir(parents=True, exist_ok=True)
+    args.summary_out.parent.mkdir(parents=True, exist_ok=True)
+    with args.csv_out.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(
+            f, fieldnames=["image", "gt_id", "pred_id", "iou", "width_err_px", "length_err_px"]
+        )
+        writer.writeheader()
+        writer.writerows(rows)
+    args.summary_out.write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"MAE расчёт завершён: {summary}")
     return 0
 

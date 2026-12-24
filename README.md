@@ -36,7 +36,7 @@
 ```text
 kyrsovaya/
 ├── backend/                     Серверная часть на FastAPI
-│   ├── app/                     Основной код API: маршруты (main.py), схемы (schemas.py), детектор (detector.py, detector_yolo.py), геометрия (geometry.py), EXIF (exif.py)
+│   ├── app/                     Основной код API: маршруты (main.py), схемы (schemas.py), детектор (detector_yolo.py), геометрия (geometry.py), EXIF (exif.py)
 │   └── requirements.txt         Зависимости Python (FastAPI, Ultralytics, PyTorch, Pillow, OpenCV)
 ├── frontend/                    Статический веб-интерфейс (без сборщиков и CDN)
 │   ├── index.html               Единая HTML5-страница приложения

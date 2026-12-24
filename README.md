@@ -35,16 +35,29 @@
 ```text
 kyrsovaya/
 ├── backend/                     Серверная часть на FastAPI
-│   ├── app/                     Основной код API (main.py, schemas.py, detector*.py, geometry.py, exif.py)
-│   ├── tests/                   Модульные и интеграционные тесты pytest (69 тестов)
+│   ├── app/                     Основной код API: маршруты (main.py), схемы (schemas.py), детекторы (detector*.py), геометрия (geometry.py), EXIF (exif.py)
+│   ├── tests/                   Модульные и интеграционные тесты pytest (69 тестов для проверки API, геометрии, EXIF и MAE)
 │   ├── requirements.txt         Зависимости Python (FastAPI, Ultralytics, PyTorch, Pillow, OpenCV)
 │   └── pyproject.toml           Конфигурация pytest и линтера ruff
 ├── frontend/                    Статический веб-интерфейс (без сборщиков и CDN)
 │   ├── index.html               Единая HTML5-страница приложения
-│   └── assets/                  Ресурсы интерфейса: стили (css/styles.css) и ES-модули (js/{config,api,ui,main}.js)
+│   └── assets/                  Статические ресурсы интерфейса
+│       ├── css/                 Стили (styles.css): дизайн-токены, адаптивная вёрстка (mobile-first), тёмная тема
+│       └── js/                  ES-модули: константы (config.js), HTTP-клиент (api.js), рендер и экспорт (ui.js), события и валидация (main.js)
 ├── scripts/                     Утилиты ML-пайплайна (train.py, evaluate.py, measure_mae.py, validate_dataset.py)
-├── data/                        Конфигурация датасета (data.yaml, README.md; изображения/метки — в .gitignore)
-├── docs/                        Документация обучения и датасета (TRAINING.md, DATASET.md, screenshots/dataset/)
+├── data/                        Данные и конфигурация датасета
+│   ├── images/                  Изображения коробок, разбитые на train/val/test (в .gitignore)
+│   │   ├── train/               Обучающая выборка (328 фото)
+│   │   ├── val/                 Валидационная выборка для выбора лучших весов (70 фото)
+│   │   └── test/                Тестовая выборка для финальной оценки метрик (70 фото)
+│   ├── labels/                  Файлы разметки формата YOLO (.txt) для train/val/test (в .gitignore)
+│   ├── data.yaml                Конфигурация путей датасета и класса (0: box) для Ultralytics
+│   └── README.md                Правила съёмки, замера camera_height_cm и разметки
+├── docs/                        Документация и визуальные материалы
+│   ├── screenshots/             Скриншоты работы интерфейса
+│   │   └── dataset/             Актуальные скриншоты инференса с реальными детекциями (desktop, tablet, mobile)
+│   ├── TRAINING.md              Параметры и команды обучения/оценки модели на GPU
+│   └── DATASET.md               Описание структуры и разбиения датасета (468 фото, 70/15/15)
 ├── Dockerfile                   CPU-образ Docker для развёртывания на VPS
 ├── .dockerignore                Исключения при сборке Docker-образа
 ├── .gitignore                   Исключения Git (.venv, веса, датасет, кэши)
@@ -53,8 +66,8 @@ kyrsovaya/
 ├── PLAN.md                      Поэтапный план разработки
 ├── PROGRESS.md                  Журнал прогресса, метрик и коммитов
 ├── AGENTS.md                    Правила и ограничения для разработки
-├── models/                      Обученные веса best.pt (в .gitignore)
-└── runs/                        Артефакты обучения и оценки YOLO (в .gitignore)
+├── models/                      Обученные веса best.pt для инференса (в .gitignore)
+└── runs/                        Артефакты обучения и оценки YOLO: графики, матрицы, веса (в .gitignore)
 ```
 
 ## Быстрый старт

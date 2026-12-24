@@ -17,7 +17,7 @@ from fastapi.staticfiles import StaticFiles
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 from app.detector import Detector
-from app.detector_stub import StubDetector
+from app.detector_yolo import YoloDetector
 from app.exif import read_focal_length_35mm
 from app.geometry import calculate_box_measurement, compute_px_per_cm
 from app.schemas import DetectionResult, HealthResponse, PredictResponse
@@ -28,15 +28,11 @@ _FRONTEND_ASSETS_DIR = _FRONTEND_DIR / "assets"
 
 
 def _build_detector() -> Detector:
-    """Создаёт экземпляр детектора согласно переменной окружения DETECTOR."""
-    mode = os.getenv("DETECTOR", "stub").strip().lower()
-    if mode == "stub":
-        return StubDetector()
-    if mode == "yolo":
-        from app.detector_yolo import YoloDetector
-
-        return YoloDetector()
-    raise RuntimeError(f"Неизвестный режим DETECTOR={mode!r}. Ожидается 'stub' или 'yolo'.")
+    """Создаёт экземпляр YOLO-детектора (поддерживается только режим 'yolo')."""
+    mode = os.getenv("DETECTOR", "yolo").strip().lower()
+    if mode != "yolo":
+        raise RuntimeError(f"Неизвестный режим DETECTOR={mode!r}. Поддерживается только 'yolo'.")
+    return YoloDetector()
 
 
 @asynccontextmanager

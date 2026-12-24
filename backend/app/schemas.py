@@ -7,7 +7,7 @@ class HealthResponse(BaseModel):
     """Ответ эндпоинта проверки работоспособности сервиса."""
 
     status: str = Field(..., examples=["ok"])
-    detector: str = Field(..., examples=["stub"])
+    detector: str = Field(..., examples=["yolo"])
     model_name: str | None = Field(default=None, examples=["yolo26n.pt"])
 
 

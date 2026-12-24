@@ -43,7 +43,7 @@ kyrsovaya/
 │   └── assets/                  Статические ресурсы интерфейса
 │       ├── css/                 Стили (styles.css): дизайн-токены, адаптивная вёрстка (mobile-first), тёмная тема
 │       └── js/                  ES-модули: константы (config.js), HTTP-клиент (api.js), рендер и экспорт (ui.js), события и валидация (main.js)
-├── scripts/                     Утилиты ML-пайплайна (train.py, evaluate.py, measure_mae.py, validate_dataset.py)
+├── scripts/                     Утилиты ML-пайплайна (train.py, evaluate.py, measure_mae.py)
 ├── data/                        Данные и конфигурация датасета
 │   ├── images/                  Изображения коробок, разбитые на train/val/test (в .gitignore)
 │   │   ├── train/               Обучающая выборка (328 фото)
@@ -102,7 +102,7 @@ $env:DETECTOR='yolo'
 ## Статус проекта
 
 **Готово:**
-- Документация (`SPEC.md`, `PLAN.md`, `PROGRESS.md`, `AGENTS.md`) и тренировочный пайплайн `scripts/{validate_dataset,train,evaluate,measure_mae}.py`.
+- Документация (`SPEC.md`, `PLAN.md`, `PROGRESS.md`, `AGENTS.md`) и тренировочный пайплайн `scripts/{train,evaluate,measure_mae}.py`.
 - Модуль расчёта размеров, объёма, масштаба и MAE (`backend/app/geometry.py`) + извлечение EXIF `FocalLengthIn35mmFilm` (`backend/app/exif.py`).
 - FastAPI-сервер (`/`, `/assets`, `/health`, `/predict`, `/docs`) с детектором `YOLO26n` (`DETECTOR=yolo`, масштаб `px_per_cm` вычисляется из EXIF `FocalLengthIn35mmFilm` и обязательной высоты `camera_height_cm`).
 - Статический адаптивный фронтенд (`frontend/`): mobile-first, дизайн-токены, загрузка, поля высоты коробки/камеры/порога уверенности, SVG-оверлей bbox, карточки на мобильных / сортируемая таблица на десктопе, экспорт CSV и JSON.

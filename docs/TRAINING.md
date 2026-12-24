@@ -11,31 +11,26 @@
 
 ## 2. Чек-лист перед запуском обучения
 1. Снимки и `.txt`-метки разложены по `data/images/{train,val,test}` и `data/labels/{train,val,test}`.
-2. Выполнена проверка целостности разметки без ошибок:
-   ```bash
-   python scripts/validate_dataset.py --data-dir data
-   ```
-3. Проверено, что в `test` находятся только собственные снимки с известным масштабом.
+2. Проверено, что в `test` находятся только собственные снимки с известным масштабом.
 
 ## 3. Команды запуска
 
 ### Обучение на GPU
 ```bash
-python scripts/train.py --data data/data.yaml --epochs 10 --imgsz 640 --batch 8 --device 0 --workers 0 --name yolo26n_gpu_v2
+python scripts/train.py --data data/data.yaml --epochs 10 --batch 8 --device 0
 ```
-Результаты обучения (`args.yaml`, `results.csv`, `weights/best.pt`) сохраняются в `runs/train/<name>/`.
+Результаты обучения (`args.yaml`, `results.csv`, `weights/best.pt`) сохраняются в `runs/train/exp/`.
 
 ### Оценка на `test` (`mAP50`, Precision, Recall)
 ```bash
-python scripts/evaluate.py --weights runs/train/yolo26n_boxes/weights/best.pt --data data/data.yaml
+python scripts/evaluate.py --weights models/best.pt --data data/data.yaml
 ```
-Метрики и пути к `confusion_matrix.png` / `BoxPR_curve.png` сохраняются в `runs/eval/metrics.json`.
+Метрики сохраняются в `runs/eval/metrics.json`.
 
-### Расчёт MAE размеров и объёма
+### Расчёт MAE (в пикселях)
 ```bash
-python scripts/measure_mae.py --weights runs/train/yolo26n_boxes/weights/best.pt --px-per-cm 10.0 --height-cm 20.0
+python scripts/measure_mae.py --weights models/best.pt
 ```
-*(Для разных масштабов на фото можно передать `--scales-json path/to/scales.json`.)*
 Детальная таблица сохраняется в `runs/eval/mae.csv`, сводка — в `runs/eval/mae_summary.json`.
 
 ## 4. Публикация `best.pt`

@@ -1,7 +1,5 @@
 """Pydantic-схемы запросов и ответов FastAPI-сервера."""
 
-from __future__ import annotations
-
 from pydantic import BaseModel, Field
 
 

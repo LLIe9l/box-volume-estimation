@@ -1,7 +1,5 @@
 """Скрипт оценки обученных весов YOLO на тестовой выборке (mAP50, Precision, Recall)."""
 
-from __future__ import annotations
-
 import argparse
 import json
 from pathlib import Path

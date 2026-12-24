@@ -1,33 +1,9 @@
 """Модуль расчёта линейных размеров, объёма и метрик MAE по ограничивающим рамкам."""
 
-from __future__ import annotations
-
 import math
-from dataclasses import dataclass
+from typing import Any
 
 BBoxXYXY = tuple[float, float, float, float]
-
-
-@dataclass(frozen=True)
-class BoxMeasurement:
-    """Результаты измерения одной обнаруженной коробки."""
-
-    width_px: float
-    length_px: float
-    width_cm: float
-    length_cm: float
-    volume_cm3: float
-
-
-@dataclass(frozen=True)
-class MAEReport:
-    """Отчёт по средней абсолютной ошибке (MAE) ширины и длины в пикселях."""
-
-    matched_count: int
-    mae_width_px: float | None
-    mae_length_px: float | None
-    total_width_err_px: float = 0.0
-    total_length_err_px: float = 0.0
 
 
 def _ensure_finite(value: float, name: str) -> None:
@@ -40,7 +16,7 @@ def calculate_box_measurement(
     bbox_xyxy: BBoxXYXY,
     px_per_cm: float,
     height_cm: float,
-) -> BoxMeasurement:
+) -> dict[str, float]:
     """Вычисляет размеры в пикселях, сантиметрах и объём по известной высоте.
 
     Аргументы:
@@ -80,13 +56,13 @@ def calculate_box_measurement(
     ):
         raise ValueError("Переполнение при расчёте размеров или объёма.")
 
-    return BoxMeasurement(
-        width_px=width_px,
-        length_px=length_px,
-        width_cm=width_cm,
-        length_cm=length_cm,
-        volume_cm3=volume_cm3,
-    )
+    return {
+        "width_px": width_px,
+        "length_px": length_px,
+        "width_cm": width_cm,
+        "length_cm": length_cm,
+        "volume_cm3": volume_cm3,
+    }
 
 
 def yolo_norm_to_xyxy(
@@ -183,11 +159,17 @@ def calculate_detections_mae(
     pred_boxes: list[BBoxXYXY],
     gt_boxes: list[BBoxXYXY],
     iou_threshold: float = 0.5,
-) -> MAEReport:
+) -> dict[str, Any]:
     """Сопоставляет предсказания с эталонной разметкой по IoU и считает MAE ширины и длины (px)."""
     matches = match_predictions_to_ground_truth(pred_boxes, gt_boxes, iou_threshold)
     if not matches:
-        return MAEReport(matched_count=0, mae_width_px=None, mae_length_px=None)
+        return {
+            "matched_count": 0,
+            "mae_width_px": None,
+            "mae_length_px": None,
+            "total_width_err_px": 0.0,
+            "total_length_err_px": 0.0,
+        }
 
     width_errors: list[float] = []
     length_errors: list[float] = []
@@ -200,13 +182,13 @@ def calculate_detections_mae(
     matched = len(width_errors)
     total_w = sum(width_errors)
     total_l = sum(length_errors)
-    return MAEReport(
-        matched_count=matched,
-        mae_width_px=total_w / matched,
-        mae_length_px=total_l / matched,
-        total_width_err_px=total_w,
-        total_length_err_px=total_l,
-    )
+    return {
+        "matched_count": matched,
+        "mae_width_px": total_w / matched,
+        "mae_length_px": total_l / matched,
+        "total_width_err_px": total_w,
+        "total_length_err_px": total_l,
+    }
 
 
 def compute_px_per_cm(

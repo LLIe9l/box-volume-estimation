@@ -1,7 +1,5 @@
 """Скрипт дообучения модели YOLO26n на одноклассном датасете коробок."""
 
-from __future__ import annotations
-
 import argparse
 from pathlib import Path
 

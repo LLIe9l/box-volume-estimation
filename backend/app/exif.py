@@ -1,7 +1,5 @@
 """Извлечение фокусного расстояния в 35-мм эквиваленте из EXIF-метаданных."""
 
-from __future__ import annotations
-
 import io
 import math
 

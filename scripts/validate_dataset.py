@@ -1,24 +1,11 @@
 """Скрипт проверки целостности YOLO-датасета для классов коробок."""
 
-from __future__ import annotations
-
 import argparse
-from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
 SPLITS = ("train", "val", "test")
-
-
-@dataclass
-class SplitReport:
-    """Результат проверки одной выборки (train/val/test)."""
-
-    split: str
-    image_count: int = 0
-    label_count: int = 0
-    box_count: int = 0
-    errors: list[str] = field(default_factory=list)
 
 
 def validate_label_file(label_path: Path, expected_class_id: int = 0) -> tuple[int, list[str]]:
@@ -66,17 +53,23 @@ def validate_label_file(label_path: Path, expected_class_id: int = 0) -> tuple[i
     return box_count, errors
 
 
-def validate_dataset(data_dir: Path) -> list[SplitReport]:
+def validate_dataset(data_dir: Path) -> list[dict[str, Any]]:
     """Проверяет выборки train, val, test в каталоге data_dir."""
-    reports: list[SplitReport] = []
+    reports: list[dict[str, Any]] = []
 
     for split in SPLITS:
-        report = SplitReport(split=split)
+        report: dict[str, Any] = {
+            "split": split,
+            "image_count": 0,
+            "label_count": 0,
+            "box_count": 0,
+            "errors": [],
+        }
         images_dir = data_dir / "images" / split
         labels_dir = data_dir / "labels" / split
 
         if not images_dir.exists() or not labels_dir.exists():
-            report.errors.append(
+            report["errors"].append(
                 f"Отсутствует каталог {images_dir} или {labels_dir}"
             )
             reports.append(report)
@@ -93,19 +86,19 @@ def validate_dataset(data_dir: Path) -> list[SplitReport]:
             if p.is_file() and p.suffix.lower() == ".txt"
         }
 
-        report.image_count = len(images)
-        report.label_count = len(labels)
+        report["image_count"] = len(images)
+        report["label_count"] = len(labels)
 
         for stem in sorted(set(images) - set(labels)):
-            report.errors.append(f"Нет файла разметки для изображения: {images[stem].name}")
+            report["errors"].append(f"Нет файла разметки для изображения: {images[stem].name}")
 
         for stem in sorted(set(labels) - set(images)):
-            report.errors.append(f"Лишний файл разметки без изображения: {labels[stem].name}")
+            report["errors"].append(f"Лишний файл разметки без изображения: {labels[stem].name}")
 
         for stem in sorted(set(images) & set(labels)):
             boxes, file_errors = validate_label_file(labels[stem])
-            report.box_count += boxes
-            report.errors.extend(file_errors)
+            report["box_count"] += boxes
+            report["errors"].extend(file_errors)
 
         reports.append(report)
 
@@ -128,10 +121,10 @@ def main() -> int:
 
     for report in reports:
         print(
-            f"[{report.split}] изображений: {report.image_count}, "
-            f"разметки: {report.label_count}, рамок: {report.box_count}"
+            f"[{report['split']}] изображений: {report['image_count']}, "
+            f"разметки: {report['label_count']}, рамок: {report['box_count']}"
         )
-        for err in report.errors:
+        for err in report["errors"]:
             has_errors = True
             print(f"  ERROR: {err}")
 

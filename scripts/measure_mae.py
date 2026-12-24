@@ -1,12 +1,9 @@
 """Скрипт расчёта MAE ширины, длины и объёма на тестовой выборке относительно ручной разметки."""
 
-from __future__ import annotations
-
 import argparse
 import csv
 import json
 import sys
-from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
@@ -23,21 +20,6 @@ from app.geometry import (  # noqa: E402
 )
 
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
-
-
-@dataclass(frozen=True)
-class MatchedPairRow:
-    """Строка отчёта mae.csv для одной сопоставленной пары GT ↔ Pred."""
-
-    image: str
-    gt_id: int
-    pred_id: int
-    iou: float
-    width_err_px: float
-    length_err_px: float
-    width_err_cm: float
-    length_err_cm: float
-    volume_err_cm3: float
 
 
 def load_yolo_gt_boxes(
@@ -78,10 +60,10 @@ def evaluate_image_boxes(
     px_per_cm: float,
     height_cm: float,
     iou_threshold: float = 0.5,
-) -> list[MatchedPairRow]:
+) -> list[dict[str, Any]]:
     """Сопоставляет рамки GT и предсказания по IoU >= iou_threshold и считает ошибки."""
     matches = match_predictions_to_ground_truth(pred_boxes, gt_boxes, iou_threshold)
-    rows: list[MatchedPairRow] = []
+    rows: list[dict[str, Any]] = []
 
     for p_idx, g_idx, iou in matches:
         gt_m = calculate_box_measurement(gt_boxes[g_idx], px_per_cm=px_per_cm, height_cm=height_cm)
@@ -90,24 +72,24 @@ def evaluate_image_boxes(
         )
 
         rows.append(
-            MatchedPairRow(
-                image=image_name,
-                gt_id=g_idx + 1,
-                pred_id=p_idx + 1,
-                iou=round(iou, 4),
-                width_err_px=round(abs(pred_m.width_px - gt_m.width_px), 4),
-                length_err_px=round(abs(pred_m.length_px - gt_m.length_px), 4),
-                width_err_cm=round(abs(pred_m.width_cm - gt_m.width_cm), 4),
-                length_err_cm=round(abs(pred_m.length_cm - gt_m.length_cm), 4),
-                volume_err_cm3=round(abs(pred_m.volume_cm3 - gt_m.volume_cm3), 4),
-            )
+            {
+                "image": image_name,
+                "gt_id": g_idx + 1,
+                "pred_id": p_idx + 1,
+                "iou": round(iou, 4),
+                "width_err_px": round(abs(pred_m["width_px"] - gt_m["width_px"]), 4),
+                "length_err_px": round(abs(pred_m["length_px"] - gt_m["length_px"]), 4),
+                "width_err_cm": round(abs(pred_m["width_cm"] - gt_m["width_cm"]), 4),
+                "length_err_cm": round(abs(pred_m["length_cm"] - gt_m["length_cm"]), 4),
+                "volume_err_cm3": round(abs(pred_m["volume_cm3"] - gt_m["volume_cm3"]), 4),
+            }
         )
 
     return rows
 
 
 def summarize_mae_rows(
-    rows: list[MatchedPairRow],
+    rows: list[dict[str, Any]],
     count_gt: int,
     count_pred: int,
 ) -> dict[str, Any]:
@@ -125,10 +107,10 @@ def summarize_mae_rows(
         }
 
     return {
-        "MAE_width_px": round(sum(r.width_err_px for r in rows) / matched, 4),
-        "MAE_length_px": round(sum(r.length_err_px for r in rows) / matched, 4),
-        "MAE_width_cm": round(sum(r.width_err_cm for r in rows) / matched, 4),
-        "MAE_length_cm": round(sum(r.length_err_cm for r in rows) / matched, 4),
+        "MAE_width_px": round(sum(r["width_err_px"] for r in rows) / matched, 4),
+        "MAE_length_px": round(sum(r["length_err_px"] for r in rows) / matched, 4),
+        "MAE_width_cm": round(sum(r["width_err_cm"] for r in rows) / matched, 4),
+        "MAE_length_cm": round(sum(r["length_err_cm"] for r in rows) / matched, 4),
         "count_matched": matched,
         "count_gt": count_gt,
         "count_pred": count_pred,
@@ -136,7 +118,7 @@ def summarize_mae_rows(
 
 
 def write_mae_outputs(
-    rows: list[MatchedPairRow],
+    rows: list[dict[str, Any]],
     summary: dict[str, Any],
     csv_path: Path,
     summary_path: Path,
@@ -160,7 +142,7 @@ def write_mae_outputs(
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         for row in rows:
-            writer.writerow(asdict(row))
+            writer.writerow(row)
 
     summary_path.write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
 

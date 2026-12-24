@@ -1,7 +1,5 @@
 """Реальный детектор объектов на базе Ultralytics YOLO."""
 
-from __future__ import annotations
-
 import logging
 import os
 import threading
@@ -9,8 +7,6 @@ from pathlib import Path
 from typing import Any
 
 from PIL import Image
-
-from app.detector import Detector, RawDetection
 
 logger = logging.getLogger(__name__)
 
@@ -37,7 +33,7 @@ def resolve_model_candidates(custom_path: str | None = None) -> list[str]:
     return candidates
 
 
-class YoloDetector(Detector):
+class YoloDetector:
     """Детектор коробок на основе модели Ultralytics YOLO."""
 
     name = "yolo"
@@ -76,7 +72,7 @@ class YoloDetector(Detector):
         self._lock = threading.Lock()
         self.model_name = selected_name
 
-    def predict(self, image: Image.Image, conf_threshold: float = 0.25) -> list[RawDetection]:
+    def predict(self, image: Image.Image, conf_threshold: float = 0.25) -> list[dict[str, Any]]:
         """Выполняет инференс на изображении и возвращает рамки в пикселях исходного кадра."""
         with self._lock:
             results = self._model.predict(
@@ -98,7 +94,7 @@ class YoloDetector(Detector):
         cls_list = boxes.cls.cpu().tolist()
         names = getattr(result, "names", None) or {}
 
-        detections: list[RawDetection] = []
+        detections: list[dict[str, Any]] = []
         for coords, conf, cls_idx in zip(xyxy_list, conf_list, cls_list, strict=True):
             x1, y1, x2, y2 = (float(c) for c in coords)
             if x2 <= x1 or y2 <= y1:
@@ -106,11 +102,11 @@ class YoloDetector(Detector):
             cls_int = int(cls_idx)
             class_name = str(names.get(cls_int, "box")) if len(names) > 1 else "box"
             detections.append(
-                RawDetection(
-                    class_name=class_name,
-                    confidence=float(conf),
-                    bbox_xyxy=(x1, y1, x2, y2),
-                )
+                {
+                    "class_name": class_name,
+                    "confidence": float(conf),
+                    "bbox_xyxy": (x1, y1, x2, y2),
+                }
             )
 
         return detections

@@ -1,7 +1,5 @@
 """Серверная часть приложения (FastAPI) для детектирования коробок и оценки объёма."""
 
-from __future__ import annotations
-
 import io
 import math
 import os
@@ -16,7 +14,6 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, ImageOps, UnidentifiedImageError
 
-from app.detector import Detector
 from app.detector_yolo import YoloDetector
 from app.exif import read_focal_length_35mm
 from app.geometry import calculate_box_measurement, compute_px_per_cm
@@ -27,18 +24,10 @@ _FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
 _FRONTEND_ASSETS_DIR = _FRONTEND_DIR / "assets"
 
 
-def _build_detector() -> Detector:
-    """Создаёт экземпляр YOLO-детектора (поддерживается только режим 'yolo')."""
-    mode = os.getenv("DETECTOR", "yolo").strip().lower()
-    if mode != "yolo":
-        raise RuntimeError(f"Неизвестный режим DETECTOR={mode!r}. Поддерживается только 'yolo'.")
-    return YoloDetector()
-
-
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     """Загружает детектор один раз при старте приложения."""
-    app.state.detector = _build_detector()
+    app.state.detector = YoloDetector()
     yield
 
 
@@ -81,7 +70,7 @@ def create_app() -> FastAPI:
 
     @app.get("/health", response_model=HealthResponse, tags=["system"])
     def health_check(request: Request) -> HealthResponse:
-        detector: Detector = request.app.state.detector
+        detector: YoloDetector = request.app.state.detector
         return HealthResponse(
             status="ok",
             detector=detector.name,
@@ -154,14 +143,14 @@ def create_app() -> FastAPI:
             )
         effective_px_per_cm = compute_px_per_cm(f_35mm, max(img_w, img_h), camera_height_cm)
 
-        detector: Detector = request.app.state.detector
+        detector: YoloDetector = request.app.state.detector
         raw_detections = await run_in_threadpool(detector.predict, image, conf_threshold)
 
         detections: list[DetectionResult] = []
         for idx, raw in enumerate(raw_detections, start=1):
             try:
                 measurement = calculate_box_measurement(
-                    bbox_xyxy=raw.bbox_xyxy,
+                    bbox_xyxy=raw["bbox_xyxy"],
                     px_per_cm=effective_px_per_cm,
                     height_cm=height_cm,
                 )
@@ -171,14 +160,14 @@ def create_app() -> FastAPI:
             detections.append(
                 DetectionResult(
                     id=idx,
-                    class_name=raw.class_name,
-                    confidence=round(float(raw.confidence), 4),
-                    bbox=[round(float(c), 2) for c in raw.bbox_xyxy],
-                    width_px=round(measurement.width_px, 2),
-                    length_px=round(measurement.length_px, 2),
-                    width_cm=round(measurement.width_cm, 2),
-                    length_cm=round(measurement.length_cm, 2),
-                    volume_cm3=round(measurement.volume_cm3, 2),
+                    class_name=raw["class_name"],
+                    confidence=round(float(raw["confidence"]), 4),
+                    bbox=[round(float(c), 2) for c in raw["bbox_xyxy"]],
+                    width_px=round(measurement["width_px"], 2),
+                    length_px=round(measurement["length_px"], 2),
+                    width_cm=round(measurement["width_cm"], 2),
+                    length_cm=round(measurement["length_cm"], 2),
+                    volume_cm3=round(measurement["volume_cm3"], 2),
                 )
             )
 

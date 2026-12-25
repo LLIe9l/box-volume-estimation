@@ -26,7 +26,6 @@ COPY models /app/models
 
 WORKDIR /app/backend
 
-ENV DETECTOR=yolo
 ENV YOLO_MODEL_PATH=/app/models/best.pt
 
 EXPOSE 8000

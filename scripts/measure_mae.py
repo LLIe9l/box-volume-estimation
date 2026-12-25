@@ -5,6 +5,9 @@ import csv
 import json
 from pathlib import Path
 
+from PIL import Image, ImageOps
+from ultralytics import YOLO
+
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
 
 
@@ -33,12 +36,12 @@ def calculate_iou(box_a, box_b):
 
 # Жадно сопоставляет рамки pred и gt по убыванию IoU; возвращает (p_idx, g_idx, iou).
 def match_predictions_to_ground_truth(pred_boxes, gt_boxes, iou_threshold=0.5):
-    candidates = [
-        (calculate_iou(pred, gt), p_idx, g_idx)
-        for p_idx, pred in enumerate(pred_boxes)
-        for g_idx, gt in enumerate(gt_boxes)
-        if calculate_iou(pred, gt) >= iou_threshold
-    ]
+    candidates = []
+    for p_idx, pred in enumerate(pred_boxes):
+        for g_idx, gt in enumerate(gt_boxes):
+            iou = calculate_iou(pred, gt)
+            if iou >= iou_threshold:
+                candidates.append((iou, p_idx, g_idx))
     candidates.sort(key=lambda item: item[0], reverse=True)
 
     used_pred = set()
@@ -76,9 +79,6 @@ def main():
     parser.add_argument("--csv-out", type=Path, default=Path("runs/eval/mae.csv"))
     parser.add_argument("--summary-out", type=Path, default=Path("runs/eval/mae_summary.json"))
     args = parser.parse_args()
-
-    from PIL import Image, ImageOps
-    from ultralytics import YOLO
 
     model = YOLO(str(args.weights))
     images = sorted(
@@ -139,8 +139,6 @@ def main():
         writer.writerows(rows)
     args.summary_out.write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"MAE расчёт завершён: {summary}")
-    return 0
 
 
-if __name__ == "__main__":
-    raise SystemExit(main())
+main()

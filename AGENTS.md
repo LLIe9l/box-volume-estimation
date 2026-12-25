@@ -13,8 +13,7 @@
   - Типизация: использовать type hints (`typing`, Pydantic-схемы для FastAPI).
   - Комментарии и docstrings: писать единообразно (предпочтительно на русском или английском в рамках одного модуля, с пояснением «почему», а не «что»).
 - **JavaScript / HTML / CSS (фронтенд):**
-  - Только чистый статический HTML + CSS + ES-модули JS (`frontend/index.html`, `frontend/assets/css/styles.css`, `frontend/assets/js/{config,api,ui,main}.js`).
-  - Запрещены React/Vite/TypeScript/npm/сборщики, Bootstrap, Tailwind, внешние CDN и шрифты.
+  - Только чистый статический HTML + CSS + ES-модули JS (`frontend/index.html`, `frontend/assets/css/styles.css`, `frontend/assets/js/{config,api,ui,main}.js`) без сборщиков, фреймворков и внешних CDN.
   - Никаких inline-стилей и inline-скриптов в `index.html`.
   - Бэкенд FastAPI раздаёт фронтенд на `/` и `/assets`; не менять контракт `/predict` и `/health` без согласования.
 

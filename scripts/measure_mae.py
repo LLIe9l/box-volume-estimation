@@ -4,15 +4,12 @@ import argparse
 import csv
 import json
 from pathlib import Path
-from typing import Any
 
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
 
 
-def yolo_norm_to_xyxy(
-    xc: float, yc: float, w: float, h: float, img_w: int, img_h: int
-) -> tuple[float, float, float, float]:
-    """Переводит нормализованные координаты YOLO (xc, yc, w, h) в пиксели (x1, y1, x2, y2)."""
+# Переводит нормализованные координаты YOLO (xc, yc, w, h) в пиксели (x1, y1, x2, y2).
+def yolo_norm_to_xyxy(xc, yc, w, h, img_w, img_h):
     half_w = (w * img_w) / 2.0
     half_h = (h * img_h) / 2.0
     cx = xc * img_w
@@ -20,11 +17,8 @@ def yolo_norm_to_xyxy(
     return (cx - half_w, cy - half_h, cx + half_w, cy + half_h)
 
 
-def calculate_iou(
-    box_a: tuple[float, float, float, float],
-    box_b: tuple[float, float, float, float],
-) -> float:
-    """Вычисляет Intersection over Union (IoU) для двух прямоугольных рамок."""
+# Вычисляет Intersection over Union (IoU) для двух прямоугольных рамок.
+def calculate_iou(box_a, box_b):
     inter_x1 = max(box_a[0], box_b[0])
     inter_y1 = max(box_a[1], box_b[1])
     inter_x2 = min(box_a[2], box_b[2])
@@ -37,12 +31,8 @@ def calculate_iou(
     return inter_area / union_area if union_area > 0.0 else 0.0
 
 
-def match_predictions_to_ground_truth(
-    pred_boxes: list[tuple[float, float, float, float]],
-    gt_boxes: list[tuple[float, float, float, float]],
-    iou_threshold: float = 0.5,
-) -> list[tuple[int, int, float]]:
-    """Жадно сопоставляет рамки pred и gt по убыванию IoU; возвращает (p_idx, g_idx, iou)."""
+# Жадно сопоставляет рамки pred и gt по убыванию IoU; возвращает (p_idx, g_idx, iou).
+def match_predictions_to_ground_truth(pred_boxes, gt_boxes, iou_threshold=0.5):
     candidates = [
         (calculate_iou(pred, gt), p_idx, g_idx)
         for p_idx, pred in enumerate(pred_boxes)
@@ -51,9 +41,9 @@ def match_predictions_to_ground_truth(
     ]
     candidates.sort(key=lambda item: item[0], reverse=True)
 
-    used_pred: set[int] = set()
-    used_gt: set[int] = set()
-    matches: list[tuple[int, int, float]] = []
+    used_pred = set()
+    used_gt = set()
+    matches = []
     for iou, p_idx, g_idx in candidates:
         if p_idx not in used_pred and g_idx not in used_gt:
             used_pred.add(p_idx)
@@ -62,13 +52,11 @@ def match_predictions_to_ground_truth(
     return matches
 
 
-def load_yolo_gt_boxes(
-    label_path: Path, img_w: int, img_h: int
-) -> list[tuple[float, float, float, float]]:
-    """Читает файл разметки YOLO (.txt) и переводит рамки в пиксели."""
+# Читает файл разметки YOLO (.txt) и переводит рамки в пиксели.
+def load_yolo_gt_boxes(label_path, img_w, img_h):
     if not label_path.is_file():
         return []
-    boxes: list[tuple[float, float, float, float]] = []
+    boxes = []
     for raw_line in label_path.read_text(encoding="utf-8").splitlines():
         parts = raw_line.strip().split()
         if len(parts) == 5:
@@ -77,7 +65,7 @@ def load_yolo_gt_boxes(
     return boxes
 
 
-def main() -> int:
+def main():
     parser = argparse.ArgumentParser(description="Расчёт MAE ширины и длины (px) на тестовой выборке.")
     parser.add_argument("--weights", type=Path, default=Path("runs/train/exp/weights/best.pt"))
     parser.add_argument("--images-dir", type=Path, default=Path("data/images/test"))
@@ -97,7 +85,7 @@ def main() -> int:
         p for p in args.images_dir.iterdir() if p.is_file() and p.suffix.lower() in IMAGE_EXTENSIONS
     )
 
-    rows: list[dict[str, Any]] = []
+    rows = []
     total_gt = 0
     total_pred = 0
 
@@ -110,7 +98,7 @@ def main() -> int:
         total_gt += len(gt_boxes)
 
         results = model.predict(source=img, conf=args.conf, iou=args.iou, verbose=False)
-        pred_boxes: list[tuple[float, float, float, float]] = []
+        pred_boxes = []
         if results and results[0].boxes is not None and len(results[0].boxes) > 0:
             for coords in results[0].boxes.xyxy.cpu().tolist():
                 x1, y1, x2, y2 = (float(c) for c in coords)
@@ -133,7 +121,7 @@ def main() -> int:
             )
 
     matched = len(rows)
-    summary: dict[str, Any] = {
+    summary = {
         "MAE_width_px": round(sum(r["width_err_px"] for r in rows) / matched, 4) if matched else None,
         "MAE_length_px": round(sum(r["length_err_px"] for r in rows) / matched, 4) if matched else None,
         "count_matched": matched,

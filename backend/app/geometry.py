@@ -3,12 +3,8 @@
 import math
 
 
-def calculate_box_measurement(
-    bbox_xyxy: tuple[float, float, float, float],
-    px_per_cm: float,
-    height_cm: float,
-) -> dict[str, float]:
-    """Вычисляет размеры в пикселях, сантиметрах и объём по известной высоте."""
+# Вычисляет размеры в пикселях, сантиметрах и объём по известной высоте.
+def calculate_box_measurement(bbox_xyxy, px_per_cm, height_cm):
     if px_per_cm <= 0:
         raise ValueError("Параметр px_per_cm должен быть строго больше 0.")
     if height_cm <= 0:
@@ -31,12 +27,8 @@ def calculate_box_measurement(
     }
 
 
-def compute_px_per_cm(
-    f_35mm: float,
-    image_long_side_px: int,
-    camera_height_cm: float,
-) -> float:
-    """Вычисляет масштаб: px_per_cm = (f_35mm * image_long_side_px / 36) / camera_height_cm."""
+# Вычисляет масштаб: px_per_cm = (f_35mm * image_long_side_px / 36) / camera_height_cm.
+def compute_px_per_cm(f_35mm, image_long_side_px, camera_height_cm):
     if not math.isfinite(f_35mm) or f_35mm <= 0:
         raise ValueError("Параметр f_35mm должен быть строго больше 0.")
     if image_long_side_px <= 0:

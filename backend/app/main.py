@@ -8,7 +8,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, ImageOps, UnidentifiedImageError
 
-from app.detector_yolo import YoloDetector
+from app.detector_yolo import load_model, predict as run_yolo_predict
 from app.exif import read_focal_length_35mm
 from app.geometry import calculate_box_measurement, compute_px_per_cm
 from app.schemas import DetectionResult, HealthResponse, PredictResponse
@@ -26,14 +26,14 @@ app = FastAPI(
     version="0.1.0",
 )
 
-detector = YoloDetector()
+model_name = load_model()
 
 if _FRONTEND_ASSETS_DIR.is_dir():
     app.mount("/assets", StaticFiles(directory=str(_FRONTEND_ASSETS_DIR)), name="assets")
 
 
-@app.get("/", include_in_schema=False)
-def serve_frontend() -> FileResponse:
+@app.get("/")
+def serve_frontend():
     index_path = _FRONTEND_DIR / "index.html"
     if not index_path.is_file():
         raise HTTPException(status_code=404, detail="Frontend index.html не найден.")
@@ -41,8 +41,8 @@ def serve_frontend() -> FileResponse:
 
 
 @app.get("/health", response_model=HealthResponse, tags=["system"])
-def health_check() -> HealthResponse:
-    return HealthResponse(status="ok", detector=detector.name, model_name=detector.model_name)
+def health_check():
+    return HealthResponse(status="ok", detector="yolo", model_name=model_name)
 
 
 @app.post("/predict", response_model=PredictResponse, tags=["inference"])
@@ -55,7 +55,7 @@ def predict(
         description="Физическая высота камеры над плоскостью коробок (см)",
     ),
     conf_threshold: float = Form(0.25, gt=0.0, le=1.0, description="Порог уверенности детекции"),
-) -> PredictResponse:
+):
     raw_bytes = file.file.read(MAX_IMAGE_SIZE_BYTES + 1)
     if not raw_bytes:
         raise HTTPException(status_code=422, detail="Загружен пустой файл.")
@@ -83,8 +83,8 @@ def predict(
         )
     effective_px_per_cm = compute_px_per_cm(f_35mm, max(img_w, img_h), camera_height_cm)
 
-    raw_detections = detector.predict(image, conf_threshold)
-    detections: list[DetectionResult] = []
+    raw_detections = run_yolo_predict(image, conf_threshold)
+    detections = []
     for idx, raw in enumerate(raw_detections, start=1):
         m = calculate_box_measurement(
             bbox_xyxy=raw["bbox_xyxy"],

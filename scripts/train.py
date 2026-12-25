@@ -4,7 +4,7 @@ import argparse
 from pathlib import Path
 
 
-def main() -> int:
+def main():
     parser = argparse.ArgumentParser(description="Обучение YOLO26n на датасете коробок (1 класс: box).")
     parser.add_argument("--data", type=Path, default=Path("data/data.yaml"), help="Путь к data.yaml")
     parser.add_argument("--epochs", type=int, default=10, help="Число эпох (по умолчанию: 10)")

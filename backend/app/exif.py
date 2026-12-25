@@ -9,8 +9,8 @@ from PIL.ExifTags import IFD
 _TAG_FOCAL_LENGTH_35MM = 0xA405
 
 
-def read_focal_length_35mm(image_bytes: bytes) -> float | None:
-    """Вернуть FocalLengthIn35mmFilm из EXIF или None, если тега нет."""
+# Возвращает FocalLengthIn35mmFilm из EXIF или None, если тега нет.
+def read_focal_length_35mm(image_bytes):
     if not image_bytes:
         return None
 

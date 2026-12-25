@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 
-def main() -> int:
+def main():
     parser = argparse.ArgumentParser(description="Оценка модели YOLO на тестовой выборке.")
     parser.add_argument(
         "--weights",

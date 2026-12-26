@@ -33,7 +33,7 @@
   - NMS — стандартный Ultralytics с IoU `0.45` (по умолчанию).
   - Веса `best.pt` хранятся через Git LFS или GitHub Releases, не в основном дереве репозитория.
 - **План деплоя:**
-  - Единое приложение (FastAPI + статический фронтенд + `torch` + `YOLO26n`): Docker-контейнер на VPS Beget (`http://45.90.32.76/`).
+  - Единое приложение (FastAPI + статический фронтенд + `torch` + `YOLO26n`): Docker-контейнер на VPS Beget (`https://algobg.ru/`).
 
 ## 4. Функциональные требования
 
@@ -126,4 +126,4 @@
 - **Только EXIF-путь:** `camera_height_cm` обязателен, масштаб вычисляется из EXIF `FocalLengthIn35mmFilm` по длинной стороне кадра `max(img_w, img_h)`.
 - **Датасет и GPU-обучение:** 468 изображений (`box_001.jpg`..`box_468.jpg`, 1 класс `box`), сплиты 70/15/15 (`328 / 70 / 70`). Модель `YOLO26n` обучена на `NVIDIA GeForce RTX 3060` (`torch 2.14.1+cu126`, `CUDA 12.6`, `epochs=10`, `batch=8`, `imgsz=640`, `seed=42`).
 - **Метрики:** `val` `mAP50 = 0.982`, `mAP50-95 = 0.933`; `test` `mAP50 = 0.9849`, `mAP50-95 = 0.9219`, `precision = 0.9323`, `recall = 0.9833`; `MAE_width_px = 2.0761`, `MAE_length_px = 2.2438` (`308/308` GT).
-- **Упрощение кода и деплой:** код `backend/app/` (`main.py`, `detector_yolo.py` с функциями `load_model`/`predict`, `geometry.py`, `exif.py`, `schemas.py`) и `scripts/` (`train.py`, `evaluate.py`, `measure_mae.py`) приведён к простому прямому виду; приложение развёрнуто в Docker-контейнере на VPS Beget (`Ubuntu 24.04`, `http://45.90.32.76/`).
+- **Упрощение кода и деплой:** код `backend/app/` (`main.py`, `detector_yolo.py` с функциями `load_model`/`predict`, `geometry.py`, `exif.py`, `schemas.py`) и `scripts/` (`train.py`, `evaluate.py`, `measure_mae.py`) приведён к простому прямому виду; приложение развёрнуто в Docker-контейнере на VPS Beget (`Ubuntu 24.04`, `https://algobg.ru/`, HTTPS).

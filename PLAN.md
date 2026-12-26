@@ -100,4 +100,4 @@
 ## Amendments (2026-12-26)
 - **Этап 2 завершён:** обучение `YOLO26n` на GPU RTX 3060, оценка на `test` (`mAP50 = 0.9849`, `MAE_width_px = 2.0761`, `MAE_length_px = 2.2438`).
 - **Финальное упрощение кода:** убраны лишние обёртки, классы-абстракции и аннотации типов; в `detector_yolo.py` оставлены функции `load_model` и `predict`, в `geometry.py` — `calculate_box_measurement` и `compute_px_per_cm`, скрипты `scripts/{train,evaluate,measure_mae}.py` переведены на прямой запуск с импортами наверху.
-- **Деплой выполнен:** Docker-контейнер на VPS Beget (`http://45.90.32.76/`).
+- **Деплой выполнен:** Docker-контейнер на VPS Beget за Nginx с SSL Let's Encrypt (`https://algobg.ru/`).

@@ -1,7 +1,7 @@
 # Журнал прогресса (PROGRESS.md)
 
 ## Текущий этап
-**Проект завершён и развёрнут** — модель `YOLO26n` обучена на GPU (468 фото, 70/15/15), код упрощён под итоговую архитектуру, сервис работает на VPS Beget (`http://45.90.32.76/`).
+**Проект завершён и развёрнут** — модель `YOLO26n` обучена на GPU (468 фото, 70/15/15), код упрощён под итоговую архитектуру, сервис работает по HTTPS на VPS Beget (`https://algobg.ru/`).
 
 ---
 
@@ -42,6 +42,6 @@
   - `evaluate.py` на `test`: `mAP50=0.9849`, `mAP50-95=0.9219`, `precision=0.9323`, `recall=0.9833`.
   - Метрики MAE в пикселях (`scripts/measure_mae.py` на `test`, `308` GT): `MAE_width_px = 2.0761`, `MAE_length_px = 2.2438`, `count_matched = 308`, `count_gt = 308`, `count_pred = 342`.
 - **2026-12-22 (Проверка инференса на реальных фото из `test`):** Инференс с GPU-весами `yolo26n_gpu_v2` проверен на копиях `box_027.jpg` (`count = 5`, `27246.02 см³`) и `box_032.jpg` (`count = 4`, `20936.56 см³`) с добавленным EXIF `FocalLengthIn35mmFilm=26` (`camera_height_cm=50`, `height_cm=20`, `px_per_cm=9.24`). Скриншоты сохранены в `docs/screenshots/dataset/`.
-- **2026-12-22 (Деплой на VPS Beget):** Приложение развёрнуто в Docker-контейнере (`Dockerfile`, CPU `torch` + `best.pt`) на VPS Beget (`Ubuntu 24.04`, `http://45.90.32.76/`, Swagger: `http://45.90.32.76/docs`).
+- **2026-12-22 (Деплой на VPS Beget):** Приложение развёрнуто в Docker-контейнере (`Dockerfile`, CPU `torch` + `best.pt`) на VPS Beget (`Ubuntu 24.04`, `https://algobg.ru/`, Swagger: `https://algobg.ru/docs`, HTTPS / Let's Encrypt).
 - **2026-12-26 (`529929e`, `9b15fa9`, Финальное упрощение кода):**
   - В `backend/app/detector_yolo.py` оставлены простые функции `load_model` и `predict`; в `main.py`, `geometry.py`, `exif.py` убраны лишние обёртки и аннотации типов; в `scripts/{train,evaluate,measure_mae}.py` все импорты перенесены наверх, убраны устаревшие обёртки запуска.

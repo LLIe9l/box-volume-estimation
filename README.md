@@ -3,7 +3,7 @@
 Курсовой проект: веб-приложение с ML-бэкендом для автоматического обнаружения прямоугольных коробок на снимках сверху (top-down view), измерения их длины и ширины в сантиметрах по известному масштабу и расчёта объёма.
 
 - Репозиторий: [https://github.com/LLIe9l/box-volume-estimation](https://github.com/LLIe9l/box-volume-estimation)
-- Развёрнутый сервис (VPS Beget, Docker): `http://45.90.32.76/` (`http://45.90.32.76/docs`)
+- Развёрнутый сервис (VPS Beget, Docker, HTTPS / Let's Encrypt): `https://algobg.ru/` (`https://algobg.ru/health`, Swagger: `https://algobg.ru/docs`)
 - Скриншоты интерфейса: [docs/screenshots/dataset/](docs/screenshots/dataset/)
 
 ## Подход
@@ -108,11 +108,10 @@ $env:DETECTOR='yolo'
 - Статический адаптивный фронтенд (`frontend/`): mobile-first, дизайн-токены, загрузка, поля высоты коробки/камеры/порога уверенности, SVG-оверлей bbox, карточки на мобильных / сортируемая таблица на десктопе, экспорт CSV и JSON.
 - Обучение на GPU (`NVIDIA GeForce RTX 3060`, `torch 2.14.1+cu126`, `CUDA 12.6`, `epochs=10`, `batch=8`, `imgsz=640`): `val` `mAP50 = 0.982`, `mAP50-95 = 0.933`; `test` `mAP50 = 0.9849`, `mAP50-95 = 0.9219`, `precision = 0.9323`, `recall = 0.9833`; `MAE_width_px = 2.0761`, `MAE_length_px = 2.2438` (`308/308` GT).
 - Репозиторий на GitHub: `https://github.com/LLIe9l/box-volume-estimation`.
-- Развёрнутый сервис (VPS Beget, Docker): `http://45.90.32.76/` (`http://45.90.32.76/docs`).
+- Развёрнутый сервис (VPS Beget, Docker, HTTPS / Let's Encrypt): `https://algobg.ru/` (`https://algobg.ru/health`, Swagger: `https://algobg.ru/docs`).
 
-**В работе:**
-- Сбор и ручная разметка собственного датасета (60–100 снимков сверху).
-- Дообучение `YOLO26n` на локальной CUDA (RTX 3060), оценка `mAP50` и `MAE` на `test`.
+**Ограничение метода (EXIF):**
+- Расчёт масштаба требует наличия в файле тега `FocalLengthIn35mmFilm` и ориентирован на оригинальные снимки с камеры или смартфона. Скриншоты, скачанные из мессенджеров/интернета и отредактированные изображения не содержат EXIF и не поддерживаются.
 - Подготовка пояснительной записки и деплой.
 
 ## Лицензия

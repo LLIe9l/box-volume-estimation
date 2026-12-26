@@ -1,29 +1,29 @@
 """Скрипт дообучения модели YOLO26n на одноклассном датасете коробок."""
 
-import argparse
 from pathlib import Path
 
 import torch
 from ultralytics import YOLO
 
-parser = argparse.ArgumentParser(description="Обучение YOLO26n на датасете коробок (1 класс: box).")
-parser.add_argument("--data", type=Path, default=Path("data/data.yaml"), help="Путь к data.yaml")
-parser.add_argument("--epochs", type=int, default=10, help="Число эпох (по умолчанию: 10)")
-parser.add_argument("--batch", type=int, default=8, help="Размер батча (по умолчанию: 8)")
-parser.add_argument("--device", type=str, default="0", help="Устройство: '0' (GPU) или 'cpu'")
-args = parser.parse_args()
+# Параметры запуска (задаются здесь)
+DATA = "data/data.yaml"
+EPOCHS = 10
+BATCH = 8
+DEVICE = "0"
+IMGSZ = 640
+WORKERS = 0
 
-device = args.device if torch.cuda.is_available() or args.device == "cpu" else "cpu"
+device = DEVICE if torch.cuda.is_available() or DEVICE == "cpu" else "cpu"
 model = YOLO("yolo26n.pt")
 results = model.train(
-    data=str(args.data),
-    epochs=args.epochs,
-    imgsz=640,
-    batch=args.batch,
+    data=DATA,
+    epochs=EPOCHS,
+    imgsz=IMGSZ,
+    batch=BATCH,
     patience=15,
     seed=42,
     device=device,
-    workers=0,
+    workers=WORKERS,
     project="runs/train",
     name="exp",
 )

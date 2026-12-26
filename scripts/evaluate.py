@@ -1,37 +1,34 @@
 """Скрипт оценки обученных весов YOLO на тестовой выборке (mAP50, Precision, Recall)."""
 
-import argparse
 import json
 from pathlib import Path
 
 from ultralytics import YOLO
 
-parser = argparse.ArgumentParser(description="Оценка модели YOLO на тестовой выборке.")
-parser.add_argument(
-    "--weights",
-    type=Path,
-    default=Path("runs/train/exp/weights/best.pt"),
-    help="Путь к весам best.pt",
-)
-parser.add_argument("--data", type=Path, default=Path("data/data.yaml"), help="Путь к data.yaml")
-parser.add_argument("--split", type=str, default="test", help="Выборка: val или test")
-args = parser.parse_args()
+# Параметры запуска (задаются здесь)
+WEIGHTS = "models/best.pt"
+DATA = "data/data.yaml"
+SPLIT = "test"
+IMGSZ = 640
+CONF = 0.25
+IOU = 0.45
+WORKERS = 0
 
-metrics = YOLO(str(args.weights)).val(
-    data=str(args.data),
-    split=args.split,
-    imgsz=640,
-    conf=0.25,
-    iou=0.45,
-    workers=0,
+metrics = YOLO(WEIGHTS).val(
+    data=DATA,
+    split=SPLIT,
+    imgsz=IMGSZ,
+    conf=CONF,
+    iou=IOU,
+    workers=WORKERS,
     project="runs/eval",
     name="test_eval",
 )
 
 box = metrics.box
 payload = {
-    "weights": str(args.weights),
-    "split": args.split,
+    "weights": WEIGHTS,
+    "split": SPLIT,
     "mAP50": float(box.map50),
     "mAP50-95": float(box.map),
     "precision": float(box.mp),
@@ -41,4 +38,4 @@ payload = {
 out_path = Path("runs/eval/metrics.json")
 out_path.parent.mkdir(parents=True, exist_ok=True)
 out_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
-print(f"Метрики ({args.split}): mAP50={payload['mAP50']:.4f}, mAP50-95={payload['mAP50-95']:.4f}")
+print(f"Метрики ({SPLIT}): mAP50={payload['mAP50']:.4f}, mAP50-95={payload['mAP50-95']:.4f}")

@@ -15,21 +15,23 @@
 
 ## 3. Команды запуска
 
+Все параметры запуска задаются константами в начале каждого скрипта (`DATA`, `EPOCHS`, `BATCH`, `DEVICE`, `IMGSZ`, `WORKERS`, `WEIGHTS`, `SPLIT`, `CONF`, `IOU`).
+
 ### Обучение на GPU
 ```bash
-python scripts/train.py --data data/data.yaml --epochs 10 --batch 8 --device 0
+python scripts/train.py
 ```
 Результаты обучения (`args.yaml`, `results.csv`, `weights/best.pt`) сохраняются в `runs/train/exp/`.
 
 ### Оценка на `test` (`mAP50`, Precision, Recall)
 ```bash
-python scripts/evaluate.py --weights models/best.pt --data data/data.yaml
+python scripts/evaluate.py
 ```
 Метрики сохраняются в `runs/eval/metrics.json`.
 
 ### Расчёт MAE (в пикселях)
 ```bash
-python scripts/measure_mae.py --weights models/best.pt
+python scripts/measure_mae.py
 ```
 Детальная таблица сохраняется в `runs/eval/mae.csv`, сводка — в `runs/eval/mae_summary.json`.
 
